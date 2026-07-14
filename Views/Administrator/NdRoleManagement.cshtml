@@ -156,10 +156,10 @@
     $(document).ready(function () {
         $('div.nav_link.submenu_item').addClass('show_submenu');
     });
-  function removeRole() {
+  function removeRole(pRoleName) {
             //var btn = $(this).attr('Value');
             var data = "";
-            var x = confirm("คุณต้องการลบ Role นี้หรือไม่")
+            var x = confirm("คุณต้องการลบ Role " + pRoleName + " นี้หรือไม่")
             if (x) {
                 return true;
             } else {
@@ -258,7 +258,7 @@
                                     <td style="text-align: center;">
                                         @if (ViewBag.Delete_Role == true)
                                         {
-                                            <button id="btnDelete" type="submit" class="btn btn-ghb-primary" data-toggle="tooltip" name="cmdButton" title="Delete" value="Delete|@Model[i].Role_Name" onclick="removeRole()" style="padding: 0; border: none; background: none; outline: unset; width: auto;"><i class="bx bxs-trash" style="font-size: 18px; color: #ff850c;"></i></button>
+                                            <button id="btnDelete" type="submit" class="btn btn-ghb-primary" data-toggle="tooltip" name="cmdButton" title="Delete" value="Delete|@Model[i].Role_Name" onclick="removeRole('@Model[i].Role_Name')" style="padding: 0; border: none; background: none; outline: unset; width: auto;"><i class="bx bxs-trash" style="font-size: 18px; color: #ff850c;"></i></button>
                                         }
                                     </td>
                                     @*@Html.HiddenFor(m => Model[i].USER_ID)

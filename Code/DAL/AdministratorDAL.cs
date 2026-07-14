@@ -225,7 +225,7 @@ namespace GHB_D1.Code.DAL
                                                      new SqlParameter("@Export_Role", m.Export_Role),
                                                      new SqlParameter("@Is_Active", m.Is_Active),
                                                      //new SqlParameter("@Create_Date", m.Create_Date),
-                                                     //new SqlParameter("@Update_Date", m.Update_Date),
+                                                     new SqlParameter("@Update_Date", DateTime.Now),
                                                      new SqlParameter("@Remark", m.Remark)
                                                  };
                 result = dbAccess.ExecuteStoreProceduerAddParameter("AMS_SP_EDIT_ROLE_MANAGEMENT", sqlParameter, 1);

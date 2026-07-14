@@ -1209,6 +1209,10 @@ namespace GHB_D1.Controllers
                         obj.IS_ACTIVE = statusInput == "1" ? true : false;// Convert.ToBoolean(statusInput);
                         obj.Remark = Remark;
                         bool resultSave = AdministratorBAL.EditUser2(obj);
+                        if (resultSave)
+                        {
+                            TempData["EditUserMsg"] = $"แก้ไขข้อมูล {USER_LOGIN} สำเร็จแล้ว";
+                        }
                     }
                     break;
                 case "Cancel":

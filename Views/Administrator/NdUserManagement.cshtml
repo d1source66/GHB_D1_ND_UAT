@@ -41,6 +41,7 @@
     </script>
 }
 
+
 <style>
     .setNav {
         padding: 82px 0px 0px 155px;
@@ -667,3 +668,14 @@
     });
 
 </script>
+
+@*After AdministratorController.NdEditUser success then show pop-up success message.*@
+@if (TempData["EditUserMsg"] != null)
+{
+<script type="text/javascript">
+    $(function () {
+        //alert('@TempData["EditUserMsg"]');
+        alert(@Html.Raw(Json.Encode(@TempData["EditUserMsg"])));
+    });
+</script>
+}
