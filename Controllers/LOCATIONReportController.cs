@@ -109,48 +109,45 @@ namespace GHB_D1.Controllers
                     }
                     break;
                 default:
-                    _strPathFile = Server.MapPath(@"~\Logs\");
-                    List<string> RptParramList = new List<string>();
+                    string[] _arrCon = null;
+                    _arrCon = cmdButton.Split('|');
 
-                    char[] _sps = new char[] { '|' };
-                    char[] _spd = new char[] { '-' };
-                    string _tmpdate = string.Empty;
-                    string _depRecMOoney = string.Empty;
-                    string _department = string.Empty;
-                    string _pointRecMoney = string.Empty;
+                    string[] _arrDate = null;
+                    _arrDate = locationVM.ToDate.Split('/');
 
-                    string strReport = string.Empty;
-                    string _strTempFile = string.Empty;
-                    string contentType = "";
+                    string _strReport_Name = _arrCon[1].ToString(); //_arrCon[0].ToString();
+                    string _strFormatType = _arrCon[2].ToString();
+
                     try
                     {
-                        string[] _arrCon = null;
-                        _arrCon = cmdButton.Split('|');
-                        string _strT_Date = locationVM.T_DATE;
-                        string _strReport_Name = _arrCon[1].ToString();
-                        string _strFormatType = _arrCon[2].ToString();
-                        string strT_Date = _strT_Date.Replace("/", "");
-
-                        if (strT_Date != "")
-                        {
-                            _tmpdate = strT_Date;
-
-                            strT_Date = _tmpdate.Substring(6, 2) + _tmpdate.Substring(2, 2) + _tmpdate.Substring(0, 2);
-                        }
-
-                        //==== check existing file
-                        // if exist in D:\ReportFile\yyyy\Mmm\dd\D1-CBS-REPORT-CDM\tt.pdf then use it, otherwise regenerate.
-                        string[] _arrDate = null;
-                        _arrDate = locationVM.ToDate.Split('/');
+                        string reportToCheckDir = string.Empty;
+                        bool isFoundReport = false;
                         string yearDir = "", monthDir = "", dayDir = "", t_Date_data = "";
                         yearDir = _arrDate[2]; //format 2026
                         monthDir = "M" + _arrDate[1]; //format M01
                         dayDir = _arrDate[0]; //format 14
-                        t_Date_data = $"{_arrDate[2].Substring(2,2)}{_arrDate[1]}{_arrDate[0]}"; //format 260114
-                        //folder report to check = D:\ReportFile\2026\M01\14\groupReport
-                        string reportToCheckDir = System.IO.Path.Combine(_iniCon.rptPath, yearDir, monthDir, dayDir, "D1-CBS-REPORT-LOC");
-                        if (!Directory.Exists(reportToCheckDir))
-                            Directory.CreateDirectory(reportToCheckDir);
+                        t_Date_data = $"{_arrDate[2].Substring(2, 2)}{_arrDate[1]}{_arrDate[0]}"; //format 260114
+                        //==== check report file
+                        if (_strReport_Name.Equals("LOCATION_ATM_EXCEL", StringComparison.OrdinalIgnoreCase)) 
+                        {
+                            isFoundReport = true;
+                            reportToCheckDir = System.IO.Path.Combine(_iniCon.rptPath, yearDir, monthDir, dayDir, "D1-CBS-REPORT");
+                        }
+                        if (_strReport_Name.Equals("LOCATION_CDM_EXCEL", StringComparison.OrdinalIgnoreCase))
+                        {
+
+                            isFoundReport = true;
+                            reportToCheckDir = System.IO.Path.Combine(_iniCon.rptPath, yearDir, monthDir, dayDir, "D1-CBS-REPORT");
+                            locationVM.MESSAGE = _strReport_Name + " ณ วันที่ " + locationVM.DISPLAY_FILTER + " ไม่พบข้อมูล";
+                            return View("LOCATION", locationVM); 
+                        }                        
+                        if (!isFoundReport)
+                        {
+                            isFoundReport = true;
+                            reportToCheckDir = System.IO.Path.Combine(_iniCon.rptPath, yearDir, monthDir, dayDir, "D1-CBS-REPORT");
+                        }
+                        
+                        
                         string reportNameToCheck = "", hdrContentType = "", downloadReportName = "";
                         if (_strReport_Name.Contains("_EXCEL"))
                         {
@@ -158,37 +155,21 @@ namespace GHB_D1.Controllers
                             downloadReportName = $"{_strReport_Name.Replace("_EXCEL", "")}_{t_Date_data}.xls";
                             hdrContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
                         }
-                        else if (_strReport_Name.Contains("TEXT"))
-                        {
-                            reportNameToCheck = $"{_strReport_Name.Replace("_TEXT", "")}.txt";
-                            downloadReportName = $"{_strReport_Name.Replace("_TEXT", "")}_{t_Date_data}.txt";
-                            hdrContentType = "application/txt";
-                        }
-                        else if (_strReport_Name.StartsWith("PPD"))
-                        {
-                            reportNameToCheck = $"{_strReport_Name}{_arrDate[2].Substring(2, 2)}{_arrDate[1]}{_arrDate[0]}.pdf";
-                            downloadReportName = reportNameToCheck;
-                            hdrContentType = "application/pdf";
-                        }
-                        else if (_strReport_Name.EndsWith("ONDEMAND"))
-                        {
-                            //not include ONDEMAND in the list. wait implement.
-                        }
-                        else
-                        {
-                            reportNameToCheck = $"{_strReport_Name}.pdf";
-                            downloadReportName = $"{_strReport_Name}_{t_Date_data}.pdf";
-                            hdrContentType = "application/pdf";
-                        }
 
                         string fullReportNameToCheck = System.IO.Path.Combine(reportToCheckDir, reportNameToCheck);
                         if (System.IO.File.Exists(fullReportNameToCheck))
                         {   //existing file no need generate report
-
+                            _logSys.WriteProcessLogFile(_strPathFile, $"found find to download : {fullReportNameToCheck} ");
                             return File(fullReportNameToCheck, hdrContentType, downloadReportName);
                         }
-
-                        //===========
+                        else
+                        {
+                            _logSys.WriteProcessLogFile(_strPathFile, $"File {fullReportNameToCheck} not found.");
+                            locationVM.MESSAGE = _strReport_Name + " ณ วันที่ " + locationVM.DISPLAY_FILTER + " ไม่พบข้อมูล";
+                        }
+                        break; //break case default
+                        #region "generated pdf from .rpt"
+                        /**
 
                         string _strReportPath = Server.MapPath(@"~\ReportFiles\" + _strReport_Name + ".rpt");                       
                         string _param = string.Empty;
@@ -251,31 +232,17 @@ namespace GHB_D1.Controllers
 
                      
                             return File(_strTempFile, contentType, strReport);
-                        }
-                        catch (Exception ex)
-                        {
-                            _logSys.WriteErrLog(_strPathFile, "Export Report File : " + ex.Message.ToString());
-
-
-                            locationVM.MESSAGE = "ไม่มีข้อมูล";
-                            return View("LOCATION", locationVM);
-
-                        }
-
-
-                    }
+                            **/
+                        #endregion
+                    } //end try
                     catch (Exception ex)
                     {
-                        _logSys.WriteErrLog(_strPathFile, ex.Message.ToString());
+                        _logSys.WriteErrLog(_strPathFile, "Export Report File : " + ex.Message.ToString());
 
-
-                        locationVM.MESSAGE = "ไม่มีข้อมูล";
+                        locationVM.MESSAGE = _strReport_Name + " ณ วันที่ " + locationVM.DISPLAY_FILTER + " ไม่มีข้อมูล";
                         return View("LOCATION", locationVM);
                     }
-
-
-
-            }
+            } //end switch
 
             return View("LOCATION", locationVM);
 

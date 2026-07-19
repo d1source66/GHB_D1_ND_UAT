@@ -263,8 +263,8 @@
             </div>
             <div class="col-md-4 setButton">
                 @*<button type="submit" class="btn btn-primary mg" id="create" name="cmdButton" value="Add">สร้าง</button>
-                    <button type="submit" class="btn btn-primary mg" id="exExcel">Export Excel</button>
-                    <button type="submit" class="btn btn-primary mg" id="exCsv">Export CSV</button>*@
+                <button type="submit" class="btn btn-primary mg" id="exExcel">Export Excel</button>
+                <button type="submit" class="btn btn-primary mg" id="exCsv">Export CSV</button>*@
             </div>
         </div>
         <div class="col-md-12">&nbsp;</div>
@@ -282,44 +282,46 @@
                 &nbsp;
             </div>
         </div>
-        <div class="col-md-12">
-            <div class="col-md-10" style="display:flex;">
-                <div class="radioPad">Position Role</div>
-                @if (ViewBag.StatusRadioLst != null)
-                {
-                    char[] _spl = new char[] { '|' };
-                    char[] _spf = new char[] { ',' };
-                    string[] _arrLine = null;
-                    string[] _arrField = null;
-                    string Tmpstr = ViewBag.StatusRadioLst;
-                    string strSel = ViewBag.Seleted;
-                    _arrLine = Tmpstr.Split(_spl);
-                    foreach (string str in _arrLine)
+        <!-- Remove the Radio Position Role
+            <div class="col-md-12">
+                <div class="col-md-10" style="display:flex;">
+                    <div class="radioPad">Position Role</div>
+                    @if (ViewBag.StatusRadioLst != null)
                     {
-                        _arrField = str.Split(_spf);
-                        if (strSel == _arrField[0].ToString())
+                        char[] _spl = new char[] { '|' };
+                        char[] _spf = new char[] { ',' };
+                        string[] _arrLine = null;
+                        string[] _arrField = null;
+                        string Tmpstr = ViewBag.StatusRadioLst;
+                        string strSel = ViewBag.Seleted;
+                        _arrLine = Tmpstr.Split(_spl);
+                        foreach (string str in _arrLine)
                         {
-                            <div class="radioPad">
-                                <input type="radio" name="_role" class="role" value="@(_arrField[0].ToString())" checked>@(_arrField[1].ToString())
-                            </div>
+                            _arrField = str.Split(_spf);
+                            if (strSel == _arrField[0].ToString())
+                            {
+                                <div class="radioPad">
+                                    <input type="radio" name="_role" class="role" value="@(_arrField[0].ToString())" checked>@(_arrField[1].ToString())
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="radioPad">
+                                    <input type="radio" name="_role" class="role" value="@(_arrField[0].ToString())">@(_arrField[1].ToString())
+                                </div>
+                            }
                         }
-                        else
-                        {
-                            <div class="radioPad">
-                                <input type="radio" name="_role" class="role" value="@(_arrField[0].ToString())">@(_arrField[1].ToString())
-                            </div>
-                        }
-                    }
-                }
-                @*<div class="radioPad"><input type="radio" name="_role" class="role" value="4" id="hqAdmin" checked>HQ Admin</div>
-                    <div class="radioPad"><input type="radio" name="_role" class="role" value="5" id="branchAdmin">Branch Admin</div>
-                    <div class="radioPad"><input type="radio" name="_role" class="role" value="6" id="hq">HQ</div>
-                    <div class="radioPad"><input type="radio" name="_role" class="role" value="2" id="branch">Branch</div>*@
-            </div>
-            <div class="col-md-2" style="display: flex; align-items: center; justify-content: flex-end; margin-top: 9px;">
-                <a href="#" class="uncheckall" style="text-decoration: none; display: none;">Uncheck all</a>
-            </div>
+                    }-->
+        @*<div class="radioPad"><input type="radio" name="_role" class="role" value="4" id="hqAdmin" checked>HQ Admin</div>
+        <div class="radioPad"><input type="radio" name="_role" class="role" value="5" id="branchAdmin">Branch Admin</div>
+        <div class="radioPad"><input type="radio" name="_role" class="role" value="6" id="hq">HQ</div>
+        <div class="radioPad"><input type="radio" name="_role" class="role" value="2" id="branch">Branch</div>*@
+        <!--</div>
+        <div class="col-md-2" style="display: flex; align-items: center; justify-content: flex-end; margin-top: 9px;">
+            <a href="#" class="uncheckall" style="text-decoration: none; display: none;">Uncheck all</a>
         </div>
+    </div>-->
+
         <div style="padding:18px;">
             <div class="card-body">
                 <table id="tbl1" class="table  table-striped display nowrap" width="100%" style="border: 1px solid #aaa; border-radius: 13px; overflow: hidden; ">
@@ -345,18 +347,19 @@
                         {
                             if (Model[i].Module_No.Length < 2 && Model[i].Module_No.Contains("6") == false)//1-5 Roles
                             {
-                                <tr>
-                                    <th style="text-align: center;font-weight:400;">@Html.DisplayFor(m => Model[i].Module_No)</th>
-                                    <th style="text-align: left; font-weight: 400;">@Html.DisplayFor(m => Model[i].Module_Name)</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "check_row", @id = @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " List_Role" })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Create_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Create_Role" })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " View_Role" })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Update_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Update_Role" })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Delete_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Delete_Role" })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Export_Role" })</th>
-                                    <th style="text-align: center;"></th>
-                                </tr>
+                        <tr>
+                            <!-- Model[i].Group_Report = R01, R02 -->
+                            <th style="text-align: center;font-weight:400;">@Html.DisplayFor(m => Model[i].Module_No)</th>
+                            <th style="text-align: left; font-weight: 400;">@Html.DisplayFor(m => Model[i].Module_Name)</th>
+                            <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "check_row", @id = @Model[i].Group_Report, @datacheckboxname = "ALL" + @Model[i].Group_Report })</th>
+                            <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " List_Role", @datacheckboxname = "List" + @Model[i].Group_Report })</th>
+                            <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Create_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Create_Role", @datacheckboxname = "Create" + @Model[i].Group_Report })</th>
+                            <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " View_Role", @datacheckboxname = "View" + @Model[i].Group_Report })</th>
+                            <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Update_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Update_Role", @datacheckboxname = "Update" + @Model[i].Group_Report })</th>
+                            <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Delete_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Delete_Role", @datacheckboxname = "Delete" + @Model[i].Group_Report })</th>
+                            <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Export_Role", @datacheckboxname = "Export" + @Model[i].Group_Report })</th>
+                            <th style="text-align: center;"></th>
+                        </tr>
                             }
                             if (Model[i].Module_No == "6" && a == 1)
                             {
@@ -377,17 +380,26 @@
                             }
                             if (Model[i].Module_No == "6" && a > 1)
                             {
-                                //ทุกสาขา เฉพาะสาขา
+                                var tmp = "";
+                                if (@Model[i].Group_Report == "ALL")
+                                {
+                                    tmp = "AllBranch";
+                                }
+                                if (@Model[i].Group_Report == "IND")
+                                {
+                                    tmp = "OnlyBranch";
+                                }
+                                    //ทุกสาขา เฉพาะสาขา
                                 <tr>
                                     <th style="text-align: center;"></th>
                                     <th style="text-align: left;">- @Html.DisplayFor(m => Model[i].Module_Name)</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "check_row", @id = @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " List_Role" })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "check_row", @id = @Model[i].Group_Report, @datacheckboxname=@tmp })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " List_Role", @datacheckboxname = @tmp+"List_Role"})</th>
                                     <th style="text-align: center;"></th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " View_Role" })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " View_Role", @datacheckboxname = @tmp + "View_Role" })</th>
                                     <th style="text-align: center;"></th>
                                     <th style="text-align: center;"></th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Export_Role" })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Export_Role", @datacheckboxname = @tmp + "Export_Role" })</th>
                                     <th style="text-align: center;"></th>
                                 </tr>
                             }
@@ -398,33 +410,38 @@
                                     //var getid = @Model[i].Module_Name.ToString() + @Model[i].Module_No.ToString() + "IsSelected";
                                     //var getid1 = @Model[i].Module_Name.ToString() + @Model[i].Module_No.ToString() + "List_Role";
 
-                                    <tr>
-                                        <td style="text-align: center;">@Html.DisplayFor(m => Model[i].Module_No)</td>
-                                        <td style="text-align: left;">@Html.DisplayFor(m => Model[i].Module_Name)<span style="float:right;">ทั้งหมด</span></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "columnIsSelected " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report })</td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @class = "columnList_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report })</td>
-                                        <td style="text-align: center;"></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @class = "columnView_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report })</td>
-                                        <td style="text-align: center;"></td>
-                                        <td style="text-align: center;"></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @class = "columnExport_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report })</td>
-                                        <td style="text-align: center;"><span id="sh" class="@Model[i].Group_Report" style="cursor:pointer;"><i class="bx bx-down-arrow-alt"></i></span></td>
-                                    </tr>
+                    <tr>
+                        <!-- Model[i].Group_Report = ADM, CDM this row is All by Group Report. -->
+                        <td style="text-align: center;">@Html.DisplayFor(m => Model[i].Module_No)</td>
+                        <td style="text-align: left;">@Html.DisplayFor(m => Model[i].Module_Name)<span style="float:right;">ทั้งหมด</span></td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "columnIsSelected " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "AllInGroup" + @Model[i].Group_Report })</td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @class = "columnList_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "ListInGroup" + @Model[i].Group_Report })</td>
+                        <td style="text-align: center;"></td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @class = "columnView_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "ViewInGroup" + @Model[i].Group_Report })</td>
+                        <td style="text-align: center;"></td>
+                        <td style="text-align: center;"></td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @class = "columnExport_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "ExportInGroup" + @Model[i].Group_Report })</td>
+                        <td style="text-align: center;"><span id="sh" class="@Model[i].Group_Report" style="cursor:pointer;"><i class="bx bx-down-arrow-alt"></i></span></td>
+                    </tr>
                                 }
                                 else if (Model[i].Module_No.Length > 3)//Report Details
                                 {
-                                    <tr class="row @Model[i].Group_Report">
-                                        <td style="text-align: center;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@Html.DisplayFor(m => Model[i].Module_No)</td>
-                                        <td style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;@Html.DisplayFor(m => Model[i].Module_Name)</td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = @Model[i].Group_Report + " IsSelected " + @Model[i].Group_No + " " + @Model[i].Module_Name + " check_row" })</td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @class = @Model[i].Group_Report + " List_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name })</td>
-                                        <td style="text-align: center;"></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @class = @Model[i].Group_Report + " View_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name })</td>
-                                        <td style="text-align: center;"></td>
-                                        <td style="text-align: center;"></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @class = @Model[i].Group_Report + " Export_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name })</td>
-                                        <td style="text-align: center;"></td>
-                                    </tr>
+                    <tr class="row @Model[i].Group_Report">
+                        <td style="text-align: center;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@Html.DisplayFor(m => Model[i].Module_No)</td>
+                        <td style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;@Html.DisplayFor(m => Model[i].Module_Name)</td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = @Model[i].Group_Report + " IsSelected " + @Model[i].Group_No + " " + @Model[i].Module_Name + " check_row", 
+                                @datacheckboxname = "DetailRowAll-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name })</td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @class = @Model[i].Group_Report + " List_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, 
+                                @datacheckboxname = "DetailRowList-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name })</td>
+                        <td style="text-align: center;"></td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @class = @Model[i].Group_Report + " View_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, 
+                                @datacheckboxname = "DetailRowView-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name })</td>
+                        <td style="text-align: center;"></td>
+                        <td style="text-align: center;"></td>
+                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @class = @Model[i].Group_Report + " Export_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, 
+                                @datacheckboxname = "DetailRowExport-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name })</td>
+                        <td style="text-align: center;"></td>
+                    </tr>
                                 }
 
                             }
@@ -448,9 +465,465 @@
 </div>
 
 }
-
 <script>
-        $(function () {
+    $(document).ready(function () {
+        $('#loading').hide();
+        // toggle OPEN / CLOSE
+        $("#sh.ADM").click(function () {
+            $("tr.row.ADM:nth-child(n)").toggle();
+            $("#sh.ADM i").toggleClass('bx-up-arrow-alt');
+        });
+        $("#sh.CDM").click(function () {
+            $("tr.row.CDM:nth-child(n)").toggle();
+            $("#sh.CDM i").toggleClass('bx-up-arrow-alt');
+        });
+        $("#sh.CRM").click(function () {
+            $("tr.row.CRM:nth-child(n)").toggle();
+            $("#sh.CRM i").toggleClass('bx-up-arrow-alt');
+        });
+        $("#sh.LOC").click(function () {
+            $("tr.row.LOC:nth-child(n)").toggle();
+            $("#sh.LOC i").toggleClass('bx-up-arrow-alt');
+        });
+        $("#sh.LRM").click(function () {
+            $("tr.row.LRM:nth-child(n)").toggle();
+            $("#sh.LRM i").toggleClass('bx-up-arrow-alt');
+        });
+        $("#sh.QRP").click(function () {
+            $("tr.row.QRP:nth-child(n)").toggle();
+            $("#sh.QRP i").toggleClass('bx-up-arrow-alt');
+        });
+        $("#sh.RAT").click(function () {
+            $("tr.row.RAT:nth-child(n)").toggle();
+            $("#sh.RAT i").toggleClass('bx-up-arrow-alt');
+        });
+
+        // auto checked box by checkboxex items.
+        $(document).on('click', '[datacheckboxname]', function () {
+            const action = $(this).attr('datacheckboxname');
+            var isChecked = $(this).prop("checked");
+
+            //declare variable of each checkbox items.
+            // all items in the row only branch
+            var onlyBranchAll = $("input[type='checkbox'][datacheckboxname='OnlyBranch']");
+            var onlyBranchList = $("input[type='checkbox'][datacheckboxname='OnlyBranchList_Role']");
+            var onlyBranchView = $("input[type='checkbox'][datacheckboxname='OnlyBranchView_Role']");
+            var onlyBranchExport = $("input[type='checkbox'][datacheckboxname='OnlyBranchExport_Role']");
+
+            // all items in the row all branch
+            var allBranchAll = $("input[type='checkbox'][datacheckboxname='AllBranch']");
+            var allBranchList = $("input[type='checkbox'][datacheckboxname='AllBranchList_Role']");
+            var allBranchView = $("input[type='checkbox'][datacheckboxname='AllBranchView_Role']");
+            var allBranchExport = $("input[type='checkbox'][datacheckboxname='AllBranchExport_Role']");
+
+            // all items in the row of each group report
+            var groupAdmAll = $("input[type='checkbox'][datacheckboxname='AllInGroupADM']");
+            var groupAdmList = $("input[type='checkbox'][datacheckboxname='ListInGroupADM']");
+            var groupAdmView = $("input[type='checkbox'][datacheckboxname='ViewInGroupADM']");
+            var groupAdmExport = $("input[type='checkbox'][datacheckboxname='ExportInGroupADM']");
+
+            var groupCdmAll = $("input[type='checkbox'][datacheckboxname='AllInGroupCDM']");
+            var groupCdmList = $("input[type='checkbox'][datacheckboxname='ListInGroupCDM']");
+            var groupCdmView = $("input[type='checkbox'][datacheckboxname='ViewInGroupCDM']");
+            var groupCdmExport = $("input[type='checkbox'][datacheckboxname='ExportInGroupCDM']");
+
+            var groupCrmAll = $("input[type='checkbox'][datacheckboxname='AllInGroupCRM']");
+            var groupCrmList = $("input[type='checkbox'][datacheckboxname='ListInGroupCRM']");
+            var groupCrmView = $("input[type='checkbox'][datacheckboxname='ViewInGroupCRM']");
+            var groupCrmExport = $("input[type='checkbox'][datacheckboxname='ExportInGroupCRM']");
+
+            var groupLocAll = $("input[type='checkbox'][datacheckboxname='AllInGroupLOC']");
+            var groupLocList = $("input[type='checkbox'][datacheckboxname='ListInGroupLOC']");
+            var groupLocView = $("input[type='checkbox'][datacheckboxname='ViewInGroupLOC']");
+            var groupLocExport = $("input[type='checkbox'][datacheckboxname='ExportInGroupLOC']");
+
+            var groupLrmAll = $("input[type='checkbox'][datacheckboxname='AllInGroupLRM']");
+            var groupLrmList = $("input[type='checkbox'][datacheckboxname='ListInGroupLRM']");
+            var groupLrmView = $("input[type='checkbox'][datacheckboxname='ViewInGroupLRM']");
+            var groupLrmExport = $("input[type='checkbox'][datacheckboxname='ExportInGroupLRM']");
+
+            var groupRatAll = $("input[type='checkbox'][datacheckboxname='AllInGroupRAT']");
+            var groupRatList = $("input[type='checkbox'][datacheckboxname='ListInGroupRAT']");
+            var groupRatView = $("input[type='checkbox'][datacheckboxname='ViewInGroupRAT']");
+            var groupRatExport = $("input[type='checkbox'][datacheckboxname='ExportInGroupRAT']");
+
+            // all items in detail of report
+            var detailRowsNotOndemand = $("input[type='checkbox'][datacheckboxname^='Detail']:not([datacheckboxname*='ONDEMAND'])");
+            var detailRowsOndemand = $("input[type='checkbox'][datacheckboxname^='Detail'][datacheckboxname*='ONDEMAND']");
+
+            // all item in column List
+            var columnAllOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowAll'][datacheckboxname*='ONDEMAND']");
+            var columnAllNotOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowAll']:not([datacheckboxname*='ONDEMAND'])");
+
+            var listOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowList'][datacheckboxname*='ONDEMAND']");
+            var listNotOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowList']:not([datacheckboxname*='ONDEMAND'])");
+
+            // all item in column View
+            var viewOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowView'][datacheckboxname*='ONDEMAND']");
+            var viewNotOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowView']:not([datacheckboxname*='ONDEMAND'])");
+
+            // all item in column Export
+            var exportOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowExport'][datacheckboxname*='ONDEMAND']");
+            var exportNotOndemand = $("input[type='checkbox'][datacheckboxname^='DetailRowExport']:not([datacheckboxname*='ONDEMAND'])");
+
+            //The (All) only branch is clicked then toggle only ONDEMAND
+            if (action === "OnlyBranch") {
+                // toggle only ONDEMAND
+                detailRowsOndemand.prop('checked', isChecked).prop('disabled', false);
+                // row เฉพาะสาขา toggle
+                onlyBranchList.prop('checked', isChecked).prop('disabled', false);
+                onlyBranchView.prop('checked', isChecked).prop('disabled', false);
+                onlyBranchExport.prop('checked', isChecked).prop('disabled', false);
+
+                // disable and unchecked rows are not ONDEMAND
+                if (isChecked) {
+                    detailRowsNotOndemand.prop('checked', false).prop('disabled', true);
+                    allBranchAll.prop('checked', false);
+                    allBranchList.prop('checked', false);
+                    allBranchView.prop('checked', false);
+                    allBranchExport.prop('checked', false);
+                }
+                if (!isChecked) {
+                    detailRowsNotOndemand.prop('checked', false).prop('disabled', false);
+                }
+            }  //end if The (All) only branch is clicked then toggle only ONDEMAND
+
+            //The only branch list_role column is clicked then toggle only list role ONDEMAND
+            if (action === "OnlyBranchList_Role") {
+                listOndemand.prop('checked', isChecked).prop('disabled', false); //toggle only ONDEMAND in List Role
+
+                allBranchAll.prop('checked', false);
+                allBranchList.prop('checked', false);
+                allBranchView.prop('checked', false);
+                allBranchExport.prop('checked', false);
+
+                detailRowsNotOndemand.prop('checked', false).prop('disabled',true);
+
+            } //end The only branch list_role column is clicked
+
+            //The only branch View_role column is clicked then toggle only View role ONDEMAND
+            if (action === "OnlyBranchView_Role") {
+                viewOndemand.prop('checked', isChecked).prop('disabled', false); //toggle only ONDEMAND in View Role
+                allBranchAll.prop('checked', false);
+                allBranchList.prop('checked', false);
+                allBranchView.prop('checked', false);
+                allBranchExport.prop('checked', false); //toggle only ONDEMAND in View Role
+                detailRowsNotOndemand.prop('checked', false).prop('disabled', true);
+            } //end The only branch View_role column is clicked
+
+            //The only branch Export_Role column is clicked then toggle only Export role ONDEMAND
+            if (action === "OnlyBranchExport_Role") {
+                exportOndemand.prop('checked', isChecked).prop('disabled', false); //toggle only ONDEMAND in Export Role
+                allBranchAll.prop('checked', false);
+                allBranchList.prop('checked', false);
+                allBranchView.prop('checked', false);
+                allBranchExport.prop('checked', false); //toggle only ONDEMAND in Export Role
+                detailRowsNotOndemand.prop('checked', false).prop('disabled', true);
+            } //end The only branch Export_Role column is clicked
+
+            //=== All branch
+            // use click row AllBranch + ALL then toggle all exclude ONDEMAND
+            if (action === "AllBranch") {
+                // toggle exclude ONDEMAND
+                detailRowsNotOndemand.prop('checked', true).prop('disabled', false);
+                // row ONDEMAND unchecked and disable.
+                detailRowsOndemand.prop('checked', false).prop('disabled', true);
+
+                allBranchAll.prop('checked', isChecked);
+                allBranchList.prop('checked', isChecked);
+                allBranchView.prop('checked', isChecked);
+                allBranchExport.prop('checked', isChecked);
+
+                // disable and unchecked rows are ONDEMAND
+                if (isChecked) {
+                    // row เฉพาะสาขา toggle
+                    onlyBranchAll.prop('checked', false);
+                    onlyBranchList.prop('checked', false);
+                    onlyBranchView.prop('checked', false);
+                    onlyBranchExport.prop('checked', false);
+                }
+                if (!isChecked) {
+                    // row ONDEMAND unchecked and disable.
+                    detailRowsOndemand.prop('checked', false).prop('disabled', false);
+                    detailRowsNotOndemand.prop('checked', false).prop('disabled', false);
+                    onlyBranchAll.prop('disabled', false);
+                    onlyBranchList.prop('disabled', false);
+                    onlyBranchView.prop('disabled', false);
+                    onlyBranchExport.prop('disabled', false);
+                }
+            } // end if use click row AllBranch + ALL then toggle all exclude ONDEMAND
+
+            //The All branch list_role column is clicked then toggle only list role exclude ONDEMAND
+            if (action === "AllBranchList_Role") {
+                listNotOndemand.prop('checked', isChecked).prop('disabled', false); //toggle only exclude ONDEMAND in List Role
+                listOndemand.prop('checked', false).prop('disabled', true);
+                viewOndemand.prop('checked', false).prop('disabled', true);
+                exportOndemand.prop('checked', false).prop('disabled', true);
+                columnAllOndemand.prop('checked', false).prop('disabled', true);
+
+                onlyBranchAll.prop('checked', false);
+                onlyBranchList.prop('checked', false);
+                onlyBranchView.prop('checked', false);
+                onlyBranchExport.prop('checked', false);
+            } //end The only branch list_role column is clicked
+
+            //The All branch View_role column is clicked then toggle only view role exclude ONDEMAND
+            if (action === "AllBranchView_Role") {
+                viewNotOndemand.prop('checked', isChecked).prop('disabled', false);; //toggle only exclude ONDEMAND in List Role
+                listOndemand.prop('checked', false).prop('disabled', true);
+                viewOndemand.prop('checked', false).prop('disabled', true);
+                exportOndemand.prop('checked', false).prop('disabled', true);
+                columnAllOndemand.prop('checked', false).prop('disabled', true);
+
+                onlyBranchAll.prop('checked', false);
+                onlyBranchList.prop('checked', false);
+                onlyBranchView.prop('checked', false);
+                onlyBranchExport.prop('checked', false);
+            } //end The only branch view role column is clicked
+
+            //The All branch Export_role column is clicked then toggle only export role exclude ONDEMAND
+            if (action === "AllBranchExport_Role") {
+                exportNotOndemand.prop('checked', isChecked).prop('disabled',false); //toggle only exclude ONDEMAND in List Role
+                listOndemand.prop('checked', false).prop('disabled', true);
+                viewOndemand.prop('checked', false).prop('disabled', true);
+                exportOndemand.prop('checked', false).prop('disabled', true);
+                columnAllOndemand.prop('checked', false).prop('disabled', true);
+
+                onlyBranchAll.prop('checked', false);
+                onlyBranchList.prop('checked', false);
+                onlyBranchView.prop('checked', false);
+                onlyBranchExport.prop('checked', false);
+            } //end The only branch view role column is clicked
+
+            // Group ADM row All clicked.
+            if (action === "AllInGroupADM") {
+                var DetailRowsADMNotOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"]')
+                        .filter(function () {
+                            const val = $(this).attr('datacheckboxname') || '';
+                            return val.includes('-ADM-') && !val.includes('ONDEMAND');
+                        });
+                var DetailRowsADMOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"][datacheckboxname*="-ADM-"][datacheckboxname*="ONDEMAND"]');
+
+                DetailRowsADMOndemand.prop('checked', isChecked).prop('disabled', false);
+                DetailRowsADMNotOndemand.prop('checked', isChecked).prop('disabled', false);
+
+                groupAdmList.prop('checked', isChecked);
+                groupAdmView.prop('checked', isChecked);
+                groupAdmExport.prop('checked', isChecked);
+
+                //var _isAllBranchAndOnlyBranchUnchecked = isAllBranchAndOnlyBranchUnchecked();
+                //if (_isAllBranchAndOnlyBranchUnchecked) {
+                //    alert(" กรุณาเลือก ทุกสาขา หรือ เฉพาะสาขา ก่อน");
+                //    return false;
+                //}
+                //if ((onlyBranchAll.prop("checked")) &&
+                //    (onlyBranchList.prop("checked")) &&
+                //    (onlyBranchView.prop("checked")) &&
+                //    (onlyBranchExport.prop("checked"))) {
+                //    //user select only branch. then ONDemand is checked.
+                //    DetailRowsADMOndemand.prop('checked', true).prop('disabled', false);
+                //}
+                //if ((allBranchAll.prop("checked")) &&
+                //    (allBranchList.prop("checked")) &&
+                //    (allBranchView.prop("checked")) &&
+                //    (allBranchExport.prop("checked"))) {
+                //    //user select only branch. then ONDemand is checked.
+                //    DetailRowsADMNotOndemand.prop('checked', true).prop('disabled', false);
+                //}
+            } // end Group ADM row All clicked.
+
+            // Group CDM row All clicked.
+            if (action === "AllInGroupCDM") {
+                var DetailRowsCDMNotOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"]')
+                        .filter(function () {
+                            const val = $(this).attr('datacheckboxname') || '';
+                            return val.includes('-CDM-') && !val.includes('ONDEMAND');
+                        });
+                var DetailRowsCDMOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"][datacheckboxname*="-CDM-"][datacheckboxname*="ONDEMAND"]');
+
+                DetailRowsCDMOndemand.prop('checked', isChecked).prop('disabled', false);
+                DetailRowsCDMNotOndemand.prop('checked', isChecked).prop('disabled', false);
+
+                groupCdmList.prop('checked', isChecked);
+                groupCdmView.prop('checked', isChecked);
+                groupCdmExport.prop('checked', isChecked);
+            } // end Group CDM row All clicked.
+
+            // Group CRM row All clicked.
+            if (action === "AllInGroupCRM") {
+                var DetailRowsCRMNotOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"]')
+                        .filter(function () {
+                            const val = $(this).attr('datacheckboxname') || '';
+                            return val.includes('-CRM-') && !val.includes('ONDEMAND');
+                        });
+                var DetailRowsCRMOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"][datacheckboxname*="-CRM-"][datacheckboxname*="ONDEMAND"]');
+
+                DetailRowsCRMOndemand.prop('checked', isChecked).prop('disabled', false);
+                DetailRowsCRMNotOndemand.prop('checked', isChecked).prop('disabled', false);
+
+                groupCrmList.prop('checked', isChecked);
+                groupCrmView.prop('checked', isChecked);
+                groupCrmExport.prop('checked', isChecked);
+            } // end Group CRM row All clicked.
+
+            // Group LOC row All clicked.
+            if (action === "AllInGroupLOC") {
+                var DetailRowsLOCNotOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"]')
+                        .filter(function () {
+                            const val = $(this).attr('datacheckboxname') || '';
+                            return val.includes('-LOC-') && !val.includes('ONDEMAND');
+                        });
+                var DetailRowsLOCOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"][datacheckboxname*="-LOC-"][datacheckboxname*="ONDEMAND"]');
+
+                DetailRowsLOCOndemand.prop('checked', isChecked).prop('disabled', false);
+                DetailRowsLOCNotOndemand.prop('checked', isChecked).prop('disabled', false);
+
+                groupLocList.prop('checked', isChecked);
+                groupLocView.prop('checked', isChecked);
+                groupLocExport.prop('checked', isChecked);
+            } // end Group LOC row All clicked.
+
+            // Group LRM row All clicked.
+            if (action === "AllInGroupLRM") {
+                var DetailRowsLRMNotOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"]')
+                        .filter(function () {
+                            const val = $(this).attr('datacheckboxname') || '';
+                            return val.includes('-LRM-') && !val.includes('ONDEMAND');
+                        });
+                var DetailRowsLRMOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"][datacheckboxname*="-LRM-"][datacheckboxname*="ONDEMAND"]');
+
+                DetailRowsLRMOndemand.prop('checked', isChecked).prop('disabled', false);
+                DetailRowsLRMNotOndemand.prop('checked', isChecked).prop('disabled', false);
+
+                groupLrmList.prop('checked', isChecked);
+                groupLrmView.prop('checked', isChecked);
+                groupLrmExport.prop('checked', isChecked);
+            } // end Group LRM row All clicked.
+
+            // Group RAT row All clicked.
+            if (action === "AllInGroupRAT") {
+                var DetailRowsRATNotOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"]')
+                        .filter(function () {
+                            const val = $(this).attr('datacheckboxname') || '';
+                            return val.includes('-RAT-') && !val.includes('ONDEMAND');
+                        });
+                var DetailRowsRATOndemand =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"][datacheckboxname*="-RAT-"][datacheckboxname*="ONDEMAND"]');
+
+                DetailRowsRATOndemand.prop('checked', isChecked).prop('disabled', false);
+                DetailRowsRATNotOndemand.prop('checked', isChecked).prop('disabled', false);
+
+                groupRatList.prop('checked', isChecked);
+                groupRatView.prop('checked', isChecked);
+                groupRatExport.prop('checked', isChecked);
+            } // end Group RAT row All clicked.
+
+            if (action.indexOf("DetailRowAll-") != -1) {
+                var module_name_to_find = action.split('-')[2];
+                //alert("module_name_to_find " + module_name_to_find);
+                var itemsInRow =
+                    $('input[type="checkbox"][datacheckboxname^="DetailRow"]')
+                    .filter(function () {
+                        const val = $(this).attr('datacheckboxname') || '';
+                        return val.includes(module_name_to_find);
+                    });
+                itemsInRow.prop('checked', isChecked);
+            }
+            //DetailRowAll_ADM_ADM1001
+            //DetailRowList_ADM_ADM1001
+
+            // Role 6 (Report management unchecked)
+            //var _isAllBranchAndOnlyBranchUnchecked = isAllBranchAndOnlyBranchUnchecked();
+            //if (_isAllBranchAndOnlyBranchUnchecked) {
+            //    detailRowsOndemand.prop('checked', false).prop('disabled', false);
+            //    detailRowsNotOndemand.prop('checked', false).prop('disabled', false);
+            //}
+
+            //inside function
+            function isAllBranchAndOnlyBranchUnchecked()
+            {
+                if ((!(onlyBranchAll.prop("checked"))) &&
+                    (!(onlyBranchList.prop("checked"))) &&
+                    (!(onlyBranchView.prop("checked"))) &&
+                    (!(onlyBranchExport.prop("checked"))) &&
+                    (!(allBranchAll.prop("checked"))) &&
+                    (!(allBranchList.prop("checked"))) &&
+                    (!(allBranchView.prop("checked"))) &&
+                    (!(allBranchExport.prop("checked")))) {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            } //isAllBranchAndOnlyBranchUnchecked
+        }); //end .on click
+
+        $("#btnCancel").click(function () {
+            var cmd = "Cancel";
+            //uncheck
+            //$('#loading').show();
+            var rn = $('#roleName').val();
+            var _role = $("input[name='_role']:checked").val();//$('.role').val();
+            $.ajax({
+                type: "post",
+                url: '@Url.Action("NdAddRoleSelected", "Administrator")',
+                data: { cmdButton: cmd, roleName: rn, role: _role, chkGranted: null, chkDenied: null },
+                datatype: "json",
+                traditional: true,
+                success: function (data) {
+                    location.href = '@Url.Action("NdRoleManagement", "Administrator")';
+                }
+            });//end ajax
+        }); //end btnCancel
+
+        $("#btnSave").click(function () {
+            var someObj = {};
+            someObj.chkGranted = [];//checked
+            someObj.chkDenied = [];//uncheck
+
+            $("input:checkbox").each(function () {
+                if ($(this).is(":checked")) {
+                    someObj.chkGranted.push($(this).attr("class"));
+                } else {
+                    someObj.chkDenied.push($(this).attr("class"));
+                }
+            });
+
+            var cmd = "Edit";
+            //uncheck
+            $('#loading').show();
+            var rn = $('#roleName').val();
+            var _role = $("input[name='_role']:checked").val();//$('.role').val();
+            $.ajax({
+                type: "post",
+                url: '@Url.Action("NdAddRoleSelected", "Administrator")',
+                data: { cmdButton: cmd, roleName: rn, role: _role, chkGranted: someObj.chkGranted, chkDenied: someObj.chkDenied },
+                datatype: "json",
+                traditional: true,
+                success: function (data) {
+                    $('#loading').hide();
+                    location.href = '@Url.Action("NdRoleManagement", "Administrator")';
+                }
+            });
+        }); //end btnSave
+
+    }); //end document.ready.
+
+</script>
+<script>
+    /** old style **/
+        @*$(function () {
             $('#loading').hide();
 
 
@@ -479,7 +952,7 @@
             //all uncheck
             $('.uncheckall').click(function () {
                 $('input:checkbox').prop('checked', false);
-                $('input:checkbox').prop('disabled', false);
+                //$('input:checkbox').prop('disabled', false);
             });
 
             //*********************************
@@ -528,13 +1001,38 @@
             function chkb_chkalldisable(chkClass, chk) {
                 //var checkboxes = $(chkClass).closest('tr').find(':checkbox');
                 //checkboxes.prop('checked', this.checked);
+                var isIdALLChecked = $("#ALL").prop("checked");
+                var isALLList_RoleChecked = $(".ALL List_Role").prop("checked");
+                var isALLView_RoleChecked = $(".ALL View_Role").prop("checked");
+                var isALLExport_RoleChecked = $(".ALL Export_Role").prop("checked");
+
+                var isIdINDChecked = $("#IND").prop("checked");
+                var isINDList_RoleChecked = $(".IND List_Role").prop("checked");
+                var isINDView_RoleChecked = $(".IND View_Role").prop("checked");
+                var isINDExport_RoleChecked = $(".IND Export_Role").prop("checked");
+                /*
+                if ((isIdALLChecked == false) && (isIdINDChecked == false))
+                {
+                    alert("โปรดเลือก การจัดการ Report ทุกสาขา หรือ เฉพาะสาขา ก่อน");
+                    return;
+                }
+                alert("chkClass " + chkClass); */
                 $(chkClass).prop('checked', chk);
-                if (chk) {
-                    $(chkClass).prop('disabled', true);
-                    //checkboxes.prop('disabled', true);
-                } else {
-                    $(chkClass).prop('disabled', false);
-                    //checkboxes.prop('disabled', false);
+                if ((isIdALLChecked) || (isALLList_RoleChecked) || (isALLView_RoleChecked) || (isALLExport_RoleChecked))
+                {
+                    $("input[type='checkbox'][class*='ADM'][class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='CDM'][class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='CRM'][class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='LRM'][class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='RAT'][class*='ONDEMAND']").prop({ checked: false });
+                }
+
+                if ((isIdINDChecked) || (isINDList_RoleChecked) || (isINDView_RoleChecked) || (isINDExport_RoleChecked)) {
+                    $("input[type='checkbox'][class*='ADM']:not[class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='CDM']:not[class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='CRM']:not[class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='LRM']:not[class*='ONDEMAND']").prop({ checked: false });
+                    $("input[type='checkbox'][class*='RAT']:not[class*='ONDEMAND']").prop({ checked: false });
                 }
             }
             //not use
@@ -551,6 +1049,7 @@
             $('#ADM.columnIsSelected').click(function () {
                 //$('.ADMIsSelected').prop('checked', this.checked);//example check all
                 chkb_chkalldisable('.ADM.IsSelected', this.checked);
+                alert(".ADM.IsSelected " + this.checked);
                 //set check all Reports List
                 if ($(this).is(":checked")) {
                     //uncheck
@@ -813,28 +1312,136 @@
 
             //****************** Check box in row case
             $('.check_row').click(function () {
+                //alert(".check_row all branch clicked");
                 var checkboxes = $(this).closest('tr').find(':checkbox');
                 checkboxes.prop('checked', this.checked);
                 if (this.checked) {
-                    checkboxes.prop('disabled', true);
+                    //checkboxes.prop('disabled', true);
                 } else {
-                    checkboxes.prop('disabled', false);
+                    //checkboxes.prop('disabled', false);
                 }
                 //checkboxes.prop('disabled', true | false);
+                var isIdALLChecked = $("#ALL").prop("checked");
+                var isIdINDChecked = $("#IND").prop("checked");
+                // id=ALL and id=IND are not checked then reset.
+                if ((isIdALLChecked == false) && (isIdINDChecked == false)) {
+                    $('input[type="checkbox"][class^="column"][class$="ADM"]').prop({
+                        checked: false
+                    });
+                    $('input[type="checkbox"][class^="column"][class$="ADM"]').prop({
+                        checked: false
+                    });
+                    $('input[type="checkbox"][class^="column"][class$="CDM"]').prop({
+                        checked: false
+                    });
+                    $('input[type="checkbox"][class^="column"][class$="CRM"]').prop({
+                        checked: false
+                    });
+                    $('input[type="checkbox"][class^="column"][class$="LOCATION"]').prop({
+                        checked: false
+                    });
+                    $('input[type="checkbox"][class^="column"][class$="LRM"]').prop({
+                        checked: false
+                    });
+                    $('input[type="checkbox"][class^="column"][class$="RATM"]').prop({
+                        checked: false
+                    });
+                    $("input[type='checkbox'][class^='ADM'][class*='ONDEMAND']")
+                        .prop("checked", false);
+
+                    $("input[type='checkbox'][class^='CDM'][class*='ONDEMAND']")
+                        .prop("checked", false);
+
+                    $("input[type='checkbox'][class^='CRM'][class*='ONDEMAND']")
+                        .prop("checked", false);
+
+                    $("input[type='checkbox'][class^='LOC'][class*='ONDEMAND']")
+                        .prop("checked", false);
+
+                    $("input[type='checkbox'][class^='LRM'][class*='ONDEMAND']")
+                        .prop("checked", false);
+
+                    $("input[type='checkbox'][class^='RAT'][class*='ONDEMAND']")
+                        .prop("checked", false);
+                    return;
+                }
                 //***เลือกได้อย่างใด อย่างหนึ่งระหว่าง หัวข้อรายงาน ทุกสาขา กับ เฉพาะสาขา
                 if ($(this).attr("id") == 'ALL') {
                     var checkboxes = $('#IND').closest('tr').find(':checkbox');
                     checkboxes.prop('checked', false);
-                    checkboxes.prop('disabled', false);
+                    //checkboxes.prop('disabled', false);
+                    //#id ALL all branch clicked then items which has ONDEMAND must be disable and unchecked.
+                    
+                    $('input[type="checkbox"][class*="ONDEMAND"]').prop({
+                        disabled: true,
+                        checked: false
+                    });                    
+
+                    $("input[type='checkbox'][class^='ADM']:not([class*='ONDEMAND'])")
+                        .prop("checked", true)
+                        .prop("disabled", false);
+
+                    $("input[type='checkbox'][class^='CDM']:not([class*='ONDEMAND'])")
+                        .prop("checked", true)
+                        .prop("disabled", false);
+
+                    $("input[type='checkbox'][class^='CRM']:not([class*='ONDEMAND'])")
+                        .prop("checked", true)
+                        .prop("disabled", false);
+
+                    $("input[type='checkbox'][class^='LOC']:not([class*='ONDEMAND'])")
+                        .prop("checked", true)
+                        .prop("disabled", false);
+
+                    $("input[type='checkbox'][class^='LRM']:not([class*='ONDEMAND'])")
+                        .prop("checked", true)
+                        .prop("disabled", false);
+
+                    $("input[type='checkbox'][class^='RAT']:not([class*='ONDEMAND'])")
+                        .prop("checked", true)
+                        .prop("disabled", false);
+                    
                 }
                 if ($(this).attr("id") == 'IND') {
                     var checkboxes = $('#ALL').closest('tr').find(':checkbox');
                     checkboxes.prop('checked', false);
-                    checkboxes.prop('disabled', false);
+                    //checkboxes.prop('disabled', false);
+
+                    //user checked #id IND only branch clicked 
+                    //then checkbox which has ONDEMAND must be enabled and checked.
+                    
+                    $('input[type="checkbox"][class*="ONDEMAND"]').prop({
+                        disabled: false,
+                        checked: true
+                    });                    
+
+                    $("input[type='checkbox'][class^='ADM']:not([class*='ONDEMAND'])")
+                        .prop("checked", false)
+                        .prop("disabled", true);
+
+                    $("input[type='checkbox'][class^='CDM']:not([class*='ONDEMAND'])")
+                        .prop("checked", false)
+                        .prop("disabled", true);
+
+                    $("input[type='checkbox'][class^='CRM']:not([class*='ONDEMAND'])")
+                        .prop("checked", false)
+                        .prop("disabled", true);
+
+                    $("input[type='checkbox'][class^='LOC']:not([class*='ONDEMAND'])")
+                        .prop("checked", false)
+                        .prop("disabled", true);
+
+                    $("input[type='checkbox'][class^='LRM']:not([class*='ONDEMAND'])")
+                        .prop("checked", false)
+                        .prop("disabled", true);
+
+                    $("input[type='checkbox'][class^='RAT']:not([class*='ONDEMAND'])")
+                        .prop("checked", false)
+                        .prop("disabled", true);
                 }
                 //***
 
-                $('.check_row').prop('disabled', false);
+                //$('.check_row').prop('disabled', false);
 
             });
             //***********************************
@@ -1223,5 +1830,6 @@
                 }
                 /*console.log(index + ": " + value);*/
             });
-    });
+    });*@
+    
 </script>

@@ -84,7 +84,9 @@
                 @if (Session["Fullname"] != null)
                 {
                     <div style="text-align:end;">
-                        <div class="avata">@Session["Username"].ToString()</div>
+                        <div class="avata">
+                            @Session["Username"].ToString() &nbsp;[@Session["RoleName"].ToString()]
+                        </div>
                         <div class="avata">LAST LOGIN:&nbsp;@Session["LastLogon"].ToString()</div>
                         @if (@Session["BranchName"].ToString() != "")
                         {

@@ -295,15 +295,24 @@ namespace GHB_D1.Controllers
             catch (Exception ex)
             {
                 _logSys.WriteErrLog(_strPathFile, "HomeController.cs - AllDownload Error : " + ex.Message);
-                mnVM.MESSAGE = "ไม่มีข้อมูล " + reportName;
+                
                 string branchId = (string)Session["BranchId"];
                 string branchName = (string)Session["BranchName"];
                 string userId = (string)Session["UserId"];
                 mnVM.BRANCH_ID = branchId;
                 mnVM.USER_ID = userId;
                 mnVM.BRANCH_NAME = branchName;
+
                 mnVM = Post(mnVM);
-                return View("MenuCenter", mnVM);
+                mnVM.MESSAGE = "ไม่มีข้อมูล กลุ่มรายงาน " + groupName + " ณ วันทที่ " + T_DATE;
+                TempData["ErrorMessage"] = "ไม่มีข้อมูล รายงาน " + groupName + " ณ วันทที่ " + T_DATE;
+                //return View("MenuCenter", mnVM);
+                //return View("NdMainReport", mnVM);
+                //return View("Index",mnVM);
+                //return RedirectToAction("Index", "Administrator");
+                return RedirectToAction("Index", "Home");
+                //return PartialView("NdMainReport", mnVM);
+                //return RedirectToRoute(new { Controller = "Home", Action = "Index", Model = mnVM });
             }
 
             //mnVM.MESSAGE = "Download All Reports เรียบร้อยแล้ว " + reportName;
@@ -317,9 +326,15 @@ namespace GHB_D1.Controllers
             string userId = (string)Session["UserId"];
             string _tmpdate = string.Empty;
             string _strT_Date = DateTime.Now.Date.AddDays(-1).ToString();
+            string empcode = (string)Session["EmpCode"];
+            string rolename = (string)Session["RoleName"];
 
             //  mnVM.T_DATE = "15/06/2023";
-            mnVM = _accService.AuthorizeUserReport(branchId, userId, "");
+            //mnVM = _accService.AuthorizeUserReport(branchId, userId, "");
+            mnVM = _accService.AuthorizeUserReport2ND(rolename);
+            //mnVM.T_DATE = DateTime.Now.Date.AddDays(-1).ToString("dd/MM/yyyy", _cultureEnInfo);
+            _logSys.WriteErrLog(_strPathFile, "HomeController.cs : GetNewDesignRole1 begin");
+            mnVM.roleList = _accService.GetNewDesignRole1(empcode, rolename);//New Design20250308
             mnVM.T_DATE = DateTime.Now.Date.AddDays(-1).ToShortDateString();
             mnVM.BRANCH_ID = branchId;
             mnVM.USER_ID = userId;
@@ -705,9 +720,30 @@ namespace GHB_D1.Controllers
             }
 
             //file the files by folder
-            var files = Directory.GetFiles(reportDir, "*.*");
-
-            foreach (var file in files)
+            string[] files = Array.Empty<string>(); 
+            if (string.IsNullOrEmpty(reportDir))
+            {
+                //in case group location then fixed code to get the 2 file.
+                // LOCATION_ATM.xls and LOCATION_CDM.xls
+                if (groupName.Equals("LOCATION", StringComparison.OrdinalIgnoreCase))
+                {
+                    string tmpPath = string.Empty;
+                    List<string> tmpFiles = new List<string>();
+                    //ADM location file
+                    tmpPath = Path.Combine(reportRootDir, yFolder, mFolder, dFolder, "D1-CBS-REPORT");
+                    tmpFiles.AddRange( Directory.GetFiles(tmpPath, "LOCATION_ATM.xls*")); 
+                    //CDM location file
+                    tmpPath = Path.Combine(reportRootDir, yFolder, mFolder, dFolder, "D1-CBS-REPORT-CDM");
+                    tmpFiles.AddRange(Directory.GetFiles(tmpPath, "LOCATION_CDM.xls*"));
+                    files = tmpFiles.ToArray();
+                }
+            }
+            else
+            {
+                files = Directory.GetFiles(reportDir, "*.*");
+            }
+            
+            foreach (string file in files)
             {
                 retval.Add(file);
             }
