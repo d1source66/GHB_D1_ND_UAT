@@ -160,3 +160,8 @@ if Count ({SP_RPT_CRM1102;1.spTermID}) = 0 then
 true
 else
 false		
+
+if {SP_RPT_ADM1102;1.ADMIN_CDE} = "09" then
+    {SP_RPT_ADM1102;1.TLAMT_DEP}
+else
+    0

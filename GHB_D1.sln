@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHB_D1", "GHB_D1.csproj", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTestGHB_D1", "..\UnitTestGHB_D1\UnitTestGHB_D1.csproj", "{803A4E0C-B0F6-4A73-B117-8874FB765A70}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnDemandReport", "..\OnDemandReportSol\GHBOnDemandReport\OnDemandReport.csproj", "{17C6EEAA-914C-4664-A963-22703D861021}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHBGenerateOnDemandReport", "..\OnDemandReportSol\GHBOnDemandReport\GHBGenerateOnDemandReport.csproj", "{17C6EEAA-914C-4664-A963-22703D861021}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

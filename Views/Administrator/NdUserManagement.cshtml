@@ -297,7 +297,12 @@
         background: url('../../images/details_open.png') no-repeat center center;
     }
 </style>
-
+@if (TempData["deleteMsg"] != null)
+{
+<script type="text/javascript">
+    alert(@TempData["deleteMsg"]);
+</script>
+}
 @using (Html.BeginForm("NdUserManage", "Administrator", FormMethod.Post))
 {
     <div class="col-md-12 setNav">
@@ -580,6 +585,14 @@
 }
 <script>
     $(function () {
+
+        $(document).on('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                $('#btnSearch').click();
+            }
+        });
+
         //$('#loading').hide();
         //$("#btnSave").click(function () {
         //    $('#loading').show();

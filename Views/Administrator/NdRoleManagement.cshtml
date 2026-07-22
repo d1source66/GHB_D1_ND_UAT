@@ -156,7 +156,7 @@
     $(document).ready(function () {
         $('div.nav_link.submenu_item').addClass('show_submenu');
     });
-  function removeRole(pRoleName) {
+    function removeRole(pRoleName) {
             //var btn = $(this).attr('Value');
             var data = "";
             var x = confirm("คุณต้องการลบ Role " + pRoleName + " นี้หรือไม่")
@@ -175,6 +175,13 @@
 </script>
 @using (Html.BeginForm("NdRoleManage", "Administrator", FormMethod.Post))
 {
+    if (TempData["deleteMsg"] != null)
+    {
+        <script type="text/javascript">
+            alert('@TempData["deleteMsg"]');
+        </script>
+
+    }
     <div class="col-md-12 setNav">
         <a name="" class="setNavFont headPath" href="@Url.Action("Index","Administrator")"><i class="fa fa-home fa-color-orange"></i>หน้าหลัก</a>
         <label class="setNavFont"> / </label>

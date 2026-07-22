@@ -1872,6 +1872,7 @@
     <Content Include="Scripts\locales\bootstrap-datepicker.zh-TW.min.js" />
     <Content Include="Scripts\mdb.umd.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\NdAddEditRole.js" />
     <Content Include="Scripts\pushy.js" />
     <Content Include="Scripts\script.js" />
     <Content Include="Scripts\select2.min.js" />

@@ -383,8 +383,9 @@ namespace GHB_D1.Code.BAL
                     var CRM = chkGranted.Where(x => x.Contains("6.3")).ToList();
                     var LOC = chkGranted.Where(x => x.Contains("6.4")).ToList();
                     var LRM = chkGranted.Where(x => x.Contains("6.5")).ToList();
-                    var QRP = chkGranted.Where(x => x.Contains("6.6")).ToList();
+                    //var QRP = chkGranted.Where(x => x.Contains("6.6")).ToList();
                     var RAT = chkGranted.Where(x => x.Contains("6.7")).ToList();
+                    var SETTLE = chkGranted.Where(x => x.Contains("6.8")).ToList();
 
                     //insert process
                     if (R01.Count() > -1) result = addRoleDetails(m, R01, "R01");
@@ -401,8 +402,8 @@ namespace GHB_D1.Code.BAL
                     if (CRM.Count() > -1) result = addRoleDetails(m, CRM, "CRM");
                     if (LOC.Count() > -1) result = addRoleDetails(m, LOC, "LOC");
                     if (LRM.Count() > -1) result = addRoleDetails(m, LRM, "LRM");
-                    if (QRP.Count() > -1) result = addRoleDetails(m, QRP, "QRP");
-                    if (RAT.Count() > -1) result = addRoleDetails(m, RAT, "RAT");
+                    //if (QRP.Count() > -1) result = addRoleDetails(m, QRP, "QRP");
+                    if (SETTLE.Count() > -1) result = addRoleDetails(m, SETTLE, "SETTLE");
                 }
                 //result = true;
 

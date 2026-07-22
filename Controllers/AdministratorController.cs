@@ -739,6 +739,7 @@ namespace GHB_D1.Controllers
             {
                 list.Add(chkDup);
             }
+            TempData["deleteMsg"] = $"ลบ Role {_n} สำเร็จ";
             return RedirectToAction("NdRoleManagement");
         }
 
