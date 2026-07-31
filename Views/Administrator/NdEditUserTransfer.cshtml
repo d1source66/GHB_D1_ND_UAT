@@ -157,6 +157,12 @@
     }*@
 
 <style>
+    /** override bootstrap style **/
+    #hub_name, #hub_name2, #dept_name, #dept_name2 {
+        background-color: #e9ecef !important;
+        cursor: not-allowed;
+    }
+
     .setNav {
         padding: 82px 0px 0px 155px;
     }
@@ -382,9 +388,30 @@
         background-color: #eee;
         opacity: 0.6;
     }
+
+    #processingOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        z-index: 99999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .processing-content {
+        background: #fff;
+        padding: 30px 50px;
+        border-radius: 10px;
+        text-align: center;
+    }
 </style>
 
-@using (Html.BeginForm("NdEditUserTrans", "Administrator", FormMethod.Post))
+@*using (Html.BeginForm("NdEditUserTrans", "Administrator", FormMethod.Post))*@
+@using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmUserTransfer" }))
 {
     <div class="col-md-12 setNav">
         <a name="" class="setNavFont headPath" href="@Url.Action("Index","Administrator")"><i class="fa fa-home fa-color-orange"></i>หน้าหลัก</a>
@@ -796,7 +823,7 @@
                 <div class="col-md-12">
                     <div class="col-md-4">&nbsp;</div>
                     <div class="col-md-4" style="display:flex;">
-                        <button id="btnSave" type="submit" class="btn btn-ghb-primary" data-toggle="tooltip" name="cmdButton" title="Save" value="Save" style="margin: 20px; margin-bottom: 20px; width: inherit;">Save</button>
+                        <button id="btnSave" type="button" class="btn btn-ghb-primary" data-toggle="tooltip" name="cmdButton" title="Save" value="Save" style="margin: 20px; margin-bottom: 20px; width: inherit;">Save</button>
                         <button id="btnReset" type="submit" class="btn btn-ghb-primary" data-toggle="tooltip" name="cmdButton" title="reset" value="reset" style="margin: 20px; margin-bottom: 20px; width: inherit; background-color: red;">Cancel</button>
                     </div>
                     <div class="col-md-4">&nbsp;</div>
@@ -805,6 +832,38 @@
         </div>
     </div>
 
+    <div id="processingOverlay" style="display:none;">
+        <div class="processing-content">
+            <div class="spinner-border text-warning" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+            <h3 style="margin-top:15px;">Processing...</h3>
+            <p>กรุณารอสักครู่ ระบบกำลังประมวลผลข้อมูล</p>
+        </div>
+    </div>
+    <div class="modal fade" id="successModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">สำเร็จ</h4>
+                </div>
+
+                <div class="modal-body">
+                    บันทึกข้อมูลเรียบร้อยแล้ว
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-success"
+                            data-dismiss="modal">
+                        ตกลง
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
 }
 <script>
     $(function () {
@@ -852,7 +911,7 @@
             }
         });
 
-    $('#branchInput1').on('select2:select', function (e) {
+        $('#branchInput1').on('select2:select', function (e) {
             var slt2 = $('#branchInput1').val();
             $.ajax({
                 type: "post",
@@ -893,12 +952,42 @@
             }
         });
 
-        //var table = $('#example').DataTable({
-        //    dom: 't',
-        //    select: {
-        //        selector: 'td:not(:nth-child(2))',
-        //    }
-        //});
+        $("#btnSave").on("click", function (e) {
+            e.preventDefault();
+            var formData = $("#frmUserTransfer").serialize();
 
-    });
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("NdEditUserTransAjax", "Administrator")',
+                data: formData,
+                beforeSend: function () {
+                    $("#processingOverlay").show();
+                    $("#btnSave").prop("disabled", true);
+                },
+                success: function (response) {
+                    $("#processingOverlay").hide();
+                    $("#btnSave").prop("disabled", false);
+                    if (response.success) {
+                        $("#successModal").modal("show");
+
+                        $('#successModal').on('hidden.bs.modal', function () {
+                            window.location.href = '@Url.Action("NdUserTransfer","Administrator")';
+                        });
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    $("#processingOverlay").hide();
+                    $("#btnSave").prop("disabled", false);
+                    alert("เกิดข้อผิดพลาด : " + error);
+                }
+            });
+
+        });//end btnSave.click
+        $('#successModal').on('hidden.bs.modal', function () {
+            window.location.href = '@Url.Action("NdUserTransfer", "Administrator")';
+        });
+
+    });//end function()
 </script>

@@ -352,12 +352,12 @@
                                     <th style="text-align: center;font-weight:400;">@Html.DisplayFor(m => Model[i].Module_No)</th>
                                     <th style="text-align: left; font-weight: 400;">@Html.DisplayFor(m => Model[i].Module_Name)</th>
                                     <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "check_row", @id = @Model[i].Group_Report, @datacheckboxname = "ALL" + @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " List_Role", @datacheckboxname = "List" + @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Create_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Create_Role", @datacheckboxname = "Create" + @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " View_Role", @datacheckboxname = "View" + @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Update_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Update_Role", @datacheckboxname = "Update" + @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Delete_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Delete_Role", @datacheckboxname = "Delete" + @Model[i].Group_Report })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Export_Role", @datacheckboxname = "Export" + @Model[i].Group_Report })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + "-" + "List_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = "List" + @Model[i].Group_Report })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Create_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + "-" + "Create_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = "Create" + @Model[i].Group_Report })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + "-" + "View_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = "View" + @Model[i].Group_Report })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Update_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + "-" + "Update_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = "Update" + @Model[i].Group_Report })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Delete_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + "-" + "Delete_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = "Delete" + @Model[i].Group_Report })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + "-" + "Export_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = "Export" + @Model[i].Group_Report })</th>
                                     <th style="text-align: center;"></th>
                                 </tr>
                             }
@@ -394,12 +394,12 @@
                                     <th style="text-align: center;"></th>
                                     <th style="text-align: left;">- @Html.DisplayFor(m => Model[i].Module_Name)</th>
                                     <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "check_row", @id = @Model[i].Group_Report, @datacheckboxname = @tmp })</th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " List_Role", @datacheckboxname = @tmp + "List_Role" })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report+ "-" + "List_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = @tmp + "List_Role" })</th>
                                     <th style="text-align: center;"></th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " View_Role", @datacheckboxname = @tmp + "View_Role" })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report+ "-" + "View_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = @tmp + "View_Role" })</th>
                                     <th style="text-align: center;"></th>
                                     <th style="text-align: center;"></th>
-                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report + " Export_Role", @datacheckboxname = @tmp + "Export_Role" })</th>
+                                    <th style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @name = "permissions[]", @class = @Model[i].Group_Report+ "-" + "Export_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @datacheckboxname = @tmp + "Export_Role" })</th>
                                     <th style="text-align: center;"></th>
                                 </tr>
                             }
@@ -414,13 +414,13 @@
                                         <!-- Model[i].Group_Report = ADM, CDM this row is All by Group Report. -->
                                         <td style="text-align: center;">@Html.DisplayFor(m => Model[i].Module_No)</td>
                                         <td style="text-align: left;">@Html.DisplayFor(m => Model[i].Module_Name)<span style="float:right;">ทั้งหมด</span></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = "columnIsSelected " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "AllInGroup" + @Model[i].Group_Report })</td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @class = "columnList_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "ListInGroup" + @Model[i].Group_Report })</td>
+                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].IsSelected, new { @class = @Model[i].Group_Report+ "-" + "columnIsSelected" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @id = @Model[i].Group_Report, @datacheckboxname = "AllInGroup" + @Model[i].Group_Report })</td>
+                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].List_Role, new { @class = @Model[i].Group_Report+ "-" + "columnList_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @id = @Model[i].Group_Report, @datacheckboxname = "ListInGroup" + @Model[i].Group_Report })</td>
                                         <td style="text-align: center;"></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @class = "columnView_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "ViewInGroup" + @Model[i].Group_Report })</td>
+                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].View_Role, new { @class = @Model[i].Group_Report+ "-" + "columnView_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @id = @Model[i].Group_Report, @datacheckboxname = "ViewInGroup" + @Model[i].Group_Report })</td>
                                         <td style="text-align: center;"></td>
                                         <td style="text-align: center;"></td>
-                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @class = "columnExport_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name, @id = @Model[i].Group_Report, @datacheckboxname = "ExportInGroup" + @Model[i].Group_Report })</td>
+                                        <td style="text-align: center;">@Html.CheckBoxFor(m => Model[i].Export_Role, new { @class = @Model[i].Group_Report+ "-" + "columnExport_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module, @id = @Model[i].Group_Report, @datacheckboxname = "ExportInGroup" + @Model[i].Group_Report })</td>
                                         <td style="text-align: center;"><span id="sh" class="@Model[i].Group_Report" style="cursor:pointer;"><i class="bx bx-down-arrow-alt"></i></span></td>
                                     </tr>
                                 }
@@ -432,45 +432,51 @@
                                         <td style="text-align: center;">
                                             @Html.CheckBoxFor(m => Model[i].IsSelected, new
                                             {
-                                                @class = @Model[i].Group_Report + " IsSelected " + @Model[i].Group_No + " " + @Model[i].Module_Name + " check_row",
+                                                @class = @Model[i].Group_Report+ "-" + "IsSelected" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module,
                 @datacheckboxname = "DetailRowAll-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name
                                             })
                                         </td>
-                                    <td style="text-align: center;">
-                                        @Html.CheckBoxFor(m => Model[i].List_Role, new
-                                        {
-                                            @class = @Model[i].Group_Report + " List_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name,
-            @datacheckboxname = "DetailRowList-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name
-                                        })
-                                </td>
-                                <td style="text-align: center;"></td>
-                                <td style="text-align: center;">
-                                    @Html.CheckBoxFor(m => Model[i].View_Role, new
-                                    {
-                                        @class = @Model[i].Group_Report + " View_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name,
-        @datacheckboxname = "DetailRowView-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name
-                                    })
-                            </td>
-                            <td style="text-align: center;"></td>
-                            <td style="text-align: center;"></td>
-                            <td style="text-align: center;">
-                                @Html.CheckBoxFor(m => Model[i].Export_Role, new
-                                {
-                                    @class = @Model[i].Group_Report + " Export_Role " + @Model[i].Group_No + " " + @Model[i].Module_Name,
-    @datacheckboxname = "DetailRowExport-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name
-                                })
-                        </td>
-                        <td style="text-align: center;"></td>
-                    </tr>
-                }
+                                        <td style="text-align: center;">
+                                            @Html.CheckBoxFor(m => Model[i].List_Role, new
+                                            {
+                                                @class = @Model[i].Group_Report+ "-" + "List_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module,
+                @datacheckboxname = "DetailRowList-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name
+                                            })
+                                        </td>
+                                        <td style="text-align: center;"></td>
+                                        <td style="text-align: center;">
+                                            @Html.CheckBoxFor(m => Model[i].View_Role, new
+                                            {
+                                                @class = @Model[i].Group_Report+ "-" + "View_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module,
+                @datacheckboxname = "DetailRowView-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name
+                                            })
+                                        </td>
+                                        <td style="text-align: center;"></td>
+                                        <td style="text-align: center;"></td>
+                                        <td style="text-align: center;">
+                                            @Html.CheckBoxFor(m => Model[i].Export_Role, new
+                                            {
+                                                @class = @Model[i].Group_Report+ "-" + "Export_Role" + "-" + @Model[i].Group_No + "-" + @Model[i].Module_Name + "-" + @Model[i].Group_Module,
+                @datacheckboxname = "DetailRowExport-" + @Model[i].Group_Report + '-' + @Model[i].Module_Name
+                                            })
+                                        </td>
+                                        <td style="text-align: center;"></td>
+                                    </tr>
+                                }
 
-            }
-        }
+                            }
+                        }
                     </tbody>
                 </table>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="col-md-4">&nbsp;</div>
+                        <div class="col-md-4">
+                            <input type="hidden" id="NdAddRoleSelectedUrl"
+                                   value="@Url.Action("NdAddRoleSelected", "Administrator")" />
+                            <input type="hidden" id="NdRoleManagementUrl"
+                                   value="@Url.Action("NdRoleManagement", "Administrator")" />
+
+                        </div>
                         <div class="col-md-4" style="display:flex;">
                             <button id="btnSave" type="submit" class="btn btn-ghb-primary" data-toggle="tooltip" name="cmdButton" title="Save" value="Edit" style="margin: 20px;margin-bottom: 20px;">SAVE</button>
                             <button id="btnCancel" type="submit" class="btn btn-ghb-primary" data-toggle="tooltip" name="cmdButton" title="Cancel" value="Cancel" style="margin: 20px; margin-bottom: 20px;">CANCEL</button>
@@ -484,9 +490,11 @@
     </div>
 </div>
 
-}
+<script src="~/Scripts/NdAddEditRole.js"></script>
 
-<script>
+<!-- #region Moved to NdAddEditRole.js -->
+
+@*<script>
     $(document).ready(function () {
         $('#loading').hide();
         // toggle OPEN / CLOSE
@@ -1038,7 +1046,7 @@
 
             // each detail row
             if (action.indexOf("DetailRow") != -1) { //user clicked one of a detail of row.
-                
+
                 var module_name_to_find = action.split('-')[2];
                 var itemAllInRow =
                     $('input[type="checkbox"][datacheckboxname^="DetailRowAll"]')
@@ -1064,7 +1072,7 @@
                             const val = $(this).attr('datacheckboxname') || '';
                             return val.endsWith(module_name_to_find);
                         });
-                if (action.indexOf("DetailRowAll-") != -1) { //found the user clicked All column of a report.                    
+                if (action.indexOf("DetailRowAll-") != -1) { //found the user clicked All column of a report.
                     //itemAllInRow.prop('checked', isChecked);
                     itemListInRow.prop('checked', isChecked);
                     itemViewInRow.prop('checked', isChecked);
@@ -1226,10 +1234,14 @@
 
     }); //end document.ready.
 
-</script>
+</script>*@
 
-<script>
-    /** old style **/
+<!-- #endregion -->
+
+<!-- #region Old code v.1 -->
+
+<!--<script>
+    /** old style **/-->
         @*$(function () {
             $('#loading').hide();
 
@@ -2139,4 +2151,7 @@
             });
     });*@
 
-</script>
+<!--</script>-->
+
+<!-- #endregion -->
+

@@ -57,7 +57,6 @@
         });
 
         $("#SchDate").datepicker({
-
             language: 'en-en',
             format: "dd/mm/yyyy",
             maxViewMode: 3,
@@ -66,8 +65,14 @@
             showWeek: true,
             showOtherMonths: true,
             todayHighlight: true
-
         });
+
+        $("#SchDate").datepicker('setDate', new Date());
+        //$("#disInputx1").prop("readonly", true).css({ "background-color": "#f8d7da", "cursor": "not-allowed" });
+        //$("#disInputx2").prop("readonly", true).css({ "background-color": "#f8d7da", "cursor": "not-allowed" });
+        //$("#departInputx1").prop("readonly", true).css({ "background-color": "#f8d7da", "cursor": "not-allowed" });
+        //$("#departInputx2").prop("readonly", true).css({ "background-color": "#f8d7da", "cursor": "not-allowed" });
+        //$("#disInputx2").prop("readonly", true).css("background-color", "#f8d7da");
 
         $("#iconFr").click(function () {
             $("#FrDate").datepicker("show");
@@ -151,6 +156,11 @@
     }*@
 
 <style>
+    /** override bootstrap style **/
+    #disInputx1, #disInputx2, #departInputx1, #departInputx2 {
+        background-color: #e9ecef !important;
+        cursor: not-allowed;
+    }
     .setNav {
         padding: 82px 0px 0px 155px;
     }
@@ -576,13 +586,15 @@
                         </tr>
                         <tr>
                             <td>
-                                <div class="col-md-12" style=" text-align: end; display: flex; justify-content: flex-end; align-items: center; width: -webkit-fill-available;">
+                                <div class="col-md-12" 
+                                     style=" text-align: end; display: flex; justify-content: flex-end; align-items: center; width: -webkit-fill-available;">
                                     <label class="form-label labelCss" for="disInputx1">เขต</label>
                                     <input type="text" class="form-control txtinput" id="disInputx1">
                                 </div>
                             </td>
                             <td>
-                                <div class="col-md-12" style=" text-align: end; display: flex; justify-content: flex-end; align-items: center; width: -webkit-fill-available;">
+                                <div class="col-md-12" 
+                                     style=" text-align: end; display: flex; justify-content: flex-end; align-items: center; width: -webkit-fill-available;">
                                     <label class="form-label labelCss" for="disInputx2">เขต</label>
                                     <input type="text" class="form-control txtinput" id="disInputx2">
                                 </div>

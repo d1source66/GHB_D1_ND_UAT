@@ -162,6 +162,7 @@ namespace GHB_D1.Controllers
                         _logSys.WriteProcessLogFile(_strPathFile, "call function: _accService.CheckUserLDAP ");
                         var loginVMLdap = _accService.CheckUserLDAP(model.Username);
                         _logSys.WriteProcessLogFile(_strPathFile, "loginVMLdap : " + loginVMLdap.Login_State);
+                        /* logic to update SOL_CODE if SOL_CODE in AD != SOL_CODE in Table*/
                         if (loginVMLdap.Login_State)//successfull case
                         {
                             _logSys.WriteProcessLogFile(_strPathFile, "UpdateLoginLogout : " + ldapUser2.emp_code + " " + loginVMLdap.UserID);

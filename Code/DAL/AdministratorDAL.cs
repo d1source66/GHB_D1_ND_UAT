@@ -199,7 +199,69 @@ namespace GHB_D1.Code.DAL
             }
             return result;
         }
+        public static bool NdEditRole(RoleModels m, UserCheckedTheCheckbox userCheckedTheCheckbox)
+        {
+            bool result = false;
 
+            try
+            {
+                DBAccess dbAccess = new DBAccess();
+
+                StringBuilder sb = new StringBuilder();
+                sb.Append("UPDATE [dbo].[TBL_ROLE_MANAGEMENT] ");
+                sb.Append("   SET [List_Role] = @List_Role");
+                sb.Append("      ,[Create_Role] = @Create_Role");
+                sb.Append("      ,[View_Role] = @view_role");
+                sb.Append("      ,[Update_Role] = @Update_Role");
+                sb.Append("      ,[Delete_Role] = @Delete_Role");
+                sb.Append("      ,[Export_Role] = @Export_Role");
+                sb.Append("      ,[Is_Active] = @Is_Active");
+                sb.Append("      ,[Update_Date] = GETDATE()");
+                sb.Append(" WHERE [Role_Name] = @Role_Name ");
+                sb.Append("   AND [Module_Name] = @Module_Name");
+                sb.Append("   AND [Group_Module] = @Group_Module");
+                sb.Append("   AND [Group_Report] = @Group_Report");
+                sb.Append("   AND [Group_No] = @Group_No");
+                //in case of user unchecked the check box when edit the Role.
+                if (userCheckedTheCheckbox == UserCheckedTheCheckbox.UserUnChecked)
+                {
+                    m.List_Role = false;
+                    m.Create_Role = false;
+                    m.View_Role = false;
+                    m.Update_Role = false;
+                    m.Delete_Role = false;
+                    m.Export_Role = false;
+                }
+
+                SqlParameter[] sqlParameter = 
+                    new SqlParameter[] 
+                    {
+                        new SqlParameter("@List_Role", m.List_Role),
+                        new SqlParameter("@Create_Role", m.Create_Role),
+                        new SqlParameter("@View_Role", m.View_Role),
+                        new SqlParameter("@Update_Role", m.Update_Role),
+                        new SqlParameter("@Delete_Role", m.Delete_Role),
+                        new SqlParameter("@Export_Role", m.Export_Role),
+                        new SqlParameter("@Is_Active", m.Is_Active),
+                        new SqlParameter("@Role_Name", m.Role_Name),
+                        new SqlParameter("@Module_Name", m.Module_Name),
+                        new SqlParameter("@Group_Module", m.Group_Module),
+                        new SqlParameter("@Group_Report", m.Group_Report),
+                        new SqlParameter("@Group_No", m.Group_No)
+                    };
+                result = dbAccess.ExecuteQueryAddParameter(sb.ToString(), sqlParameter, 1);
+                sqlParameter = null;
+                sb = null;
+                dbAccess = null;
+            }
+            catch (Exception exc)
+            {
+                exc.Message.ToString();
+                throw exc;
+            }
+
+            return result;
+        }
         public static bool NdEditRole(RoleModels m)
         {
             bool result = false;

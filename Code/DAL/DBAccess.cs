@@ -244,7 +244,12 @@ namespace GHB_D1.Code.DAL
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.CommandTimeout = 1000;
 
-                cmd.Parameters.AddRange(pSPParams);
+                //clone parameters to avoid error 
+                SqlParameter[] clonedParams =
+                    pSPParams.Select(p => (SqlParameter)((ICloneable)p).Clone())
+                             .ToArray();
+
+                cmd.Parameters.AddRange(clonedParams);
 
                 cmd.ExecuteNonQuery();
                 _result = true;

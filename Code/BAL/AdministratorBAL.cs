@@ -421,7 +421,7 @@ namespace GHB_D1.Code.BAL
             bool result = false;
             DataTable dt = new DataTable();
             dt = getMS(groupReport, "", "rolem");
-            string[] _groupreport = { "ADM", "CDM", "CRM", "LOC", "LRM", "QRP", "RAT" };
+            string[] _groupreport = { "ADM", "CDM", "CRM", "LOC", "LRM", "QRP", "RAT", "SETTLE" };
             char[] _space = new char[] { ' ' };
             int k = 0;
 
@@ -444,7 +444,7 @@ namespace GHB_D1.Code.BAL
                         var head1 = d.Where(x => x.Contains(m.Module_Name) && x.Contains("column")).ToList();
                         var details1 = d.Where(x => x.Contains(m.Module_Name) && x.Contains(m.Group_Module.ToString()) && x.Contains("column") == false && x.Contains("IsSelected") == false).ToList();
 
-                        if (head1.Count != 0 && k==0)
+                        if (head1.Count != 0 && k == 0)
                         {
                             //loop
                             for (var j1 = 0; j1 < head1.Count; j1++)//Header Report
@@ -751,26 +751,48 @@ namespace GHB_D1.Code.BAL
                     var CRM = chkGranted.Where(x => x.Contains("6.3")).ToList();
                     var LOC = chkGranted.Where(x => x.Contains("6.4")).ToList();
                     var LRM = chkGranted.Where(x => x.Contains("6.5")).ToList();
-                    var QRP = chkGranted.Where(x => x.Contains("6.6")).ToList();
+                    //var QRP = chkGranted.Where(x => x.Contains("6.6")).ToList();
                     var RAT = chkGranted.Where(x => x.Contains("6.7")).ToList();
+                    var SETTLE = chkGranted.Where(x => x.Contains("6.8")).ToList();
 
-                    //insert process
-                    if (R01.Count() > -1) result = EditRoleDetails(m, R01, "R01");
-                    if (R02.Count() > -1) result = EditRoleDetails(m, R02, "R02");
-                    if (R03.Count() > -1) result = EditRoleDetails(m, R03, "R03");
-                    if (R04.Count() > -1) result = EditRoleDetails(m, R04, "R04");
-                    if (R05.Count() > -1) result = EditRoleDetails(m, R05, "R05");
+                    //get list uncheck boxes
+                    var R01Unchecked = chkDenied.Where(x => x.Contains("R01")).ToList();
+                    var R02Unchecked = chkDenied.Where(x => x.Contains("R02")).ToList();
+                    var R03Unchecked = chkDenied.Where(x => x.Contains("R03")).ToList();
+                    var R04Unchecked = chkDenied.Where(x => x.Contains("R04")).ToList();
+                    var R05Unchecked = chkDenied.Where(x => x.Contains("R05")).ToList();
+                              
+                    var ALLUnchecked = chkDenied.Where(x => x.Contains("ALL")).ToList();
+                    var INDUnchecked = chkDenied.Where(x => x.Contains("IND")).ToList();
+                              
+                    var ADMUnchecked = chkDenied.Where(x => x.Contains("6.1")).ToList();
+                    var CDMUnchecked = chkDenied.Where(x => x.Contains("6.2")).ToList();
+                    var CRMUnchecked = chkDenied.Where(x => x.Contains("6.3")).ToList();
+                    var LOCUnchecked = chkDenied.Where(x => x.Contains("6.4")).ToList();
+                    var LRMUnchecked = chkDenied.Where(x => x.Contains("6.5")).ToList();
+                    //var QRP = chkGranted.Where(x => x.Contains("6.6")).ToList();
+                    var RATUnchecked = chkDenied.Where(x => x.Contains("6.7")).ToList();
+                    var SETTLEUnchecked = chkGranted.Where(x => x.Contains("6.8")).ToList();
 
-                    if (ALL.Count() > -1) result = EditRoleDetails(m, ALL, "ALL");
-                    if (IND.Count() > -1) result = EditRoleDetails(m, IND, "IND");
 
-                    if (ADM.Count() > -1) result = EditRoleDetails(m, ADM, "ADM");
-                    if (CDM.Count() > -1) result = EditRoleDetails(m, CDM, "CDM");
-                    if (CRM.Count() > -1) result = EditRoleDetails(m, CRM, "CRM");
-                    if (LOC.Count() > -1) result = EditRoleDetails(m, LOC, "LOC");
-                    if (LRM.Count() > -1) result = EditRoleDetails(m, LRM, "LRM");
-                    if (QRP.Count() > -1) result = EditRoleDetails(m, QRP, "QRP");
-                    if (RAT.Count() > -1) result = EditRoleDetails(m, RAT, "RAT");
+                    //update uncheck boxes
+                    if (R01.Count() > -1) result = EditRoleDetails(m, R01, "R01", R01Unchecked.ToArray());
+                    if (R02.Count() > -1) result = EditRoleDetails(m, R02, "R02", R02Unchecked.ToArray());
+                    if (R03.Count() > -1) result = EditRoleDetails(m, R03, "R03", R03Unchecked.ToArray());
+                    if (R04.Count() > -1) result = EditRoleDetails(m, R04, "R04", R04Unchecked.ToArray());
+                    if (R05.Count() > -1) result = EditRoleDetails(m, R05, "R05", R05Unchecked.ToArray());
+                                                                                              
+                    if (ALL.Count() > -1) result = EditRoleDetails(m, ALL, "ALL", ALLUnchecked.ToArray());
+                    if (IND.Count() > -1) result = EditRoleDetails(m, IND, "IND", INDUnchecked.ToArray());
+                                                                                              
+                    if (ADM.Count() > -1) result = EditRoleDetails(m, ADM, "ADM", ADMUnchecked.ToArray());
+                    if (CDM.Count() > -1) result = EditRoleDetails(m, CDM, "CDM", CDMUnchecked.ToArray());
+                    if (CRM.Count() > -1) result = EditRoleDetails(m, CRM, "CRM", CRMUnchecked.ToArray());
+                    if (LOC.Count() > -1) result = EditRoleDetails(m, LOC, "LOC", LOCUnchecked.ToArray());
+                    if (LRM.Count() > -1) result = EditRoleDetails(m, LRM, "LRM", LRMUnchecked.ToArray());
+                    //if (QRP.Count() > -1) result = EditRoleDetails(m, QRP, "QRP");
+                    if (RAT.Count() > -1) result = EditRoleDetails(m, RAT, "RAT", RATUnchecked.ToArray());
+                    if (SETTLE.Count() > -1) result = EditRoleDetails(m, SETTLE, "SETTLE", SETTLEUnchecked.ToArray());
                 }
                 //result = true;
 
@@ -783,15 +805,166 @@ namespace GHB_D1.Code.BAL
             return result;
         }
 
-        public static bool EditRoleDetails(RoleModels m, List<string> d, string groupReport)
+        //to merge array of each group into object.
+        private static List<RoleModels> mergeData(string[] rows, string role_name, UserCheckedTheCheckbox userCheckedTheCheckbox)
         {
-            bool result = false;
-            DataTable dt = new DataTable();
-            dt = getMS(groupReport, "", "rolem");
-            string[] _groupreport = { "ADM", "CDM", "CRM", "LOC", "LRM", "QRP", "RAT" };
-            char[] _space = new char[] { ' ' };
-            int k = 0;
+            List<RoleModels> checkedDataList = new List<RoleModels>();
+            rows = rows.Select(s => s.Replace("column", "")).ToArray();
+            //Merge rows in to object by group report.
+            var result = rows
+                .Select(r =>
+                {
+                    var parts = r.Split('-');
 
+                    return new
+                    {
+                        Group_Report = parts[0],
+                        Role = parts[1],
+                        Group_No = parts[2],
+                        Module_Name = parts[3],
+                        Group_Module = parts[4]
+                    };
+                })
+                .GroupBy(x => new
+                {
+                    x.Group_Report,
+                    x.Group_No,
+                    x.Module_Name,
+                    x.Group_Module
+                })
+                .Select(g => new RoleModels
+                {
+                    Group_Report = g.Key.Group_Report,
+                    Group_No = g.Key.Group_No,
+                    Module_Name = g.Key.Module_Name,
+                    Group_Module = decimal.Parse(g.Key.Group_Module),
+
+                    List_Role = g.Any(x => x.Role.Equals("List_Role",
+                                      StringComparison.OrdinalIgnoreCase)),
+
+                    Create_Role = g.Any(x => x.Role.Equals("Create_Role",
+                                      StringComparison.OrdinalIgnoreCase)),
+
+                    View_Role = g.Any(x => x.Role.Equals("View_Role",
+                                      StringComparison.OrdinalIgnoreCase)),
+
+                    Update_Role = g.Any(x => x.Role.Equals("Update_Role",
+                                      StringComparison.OrdinalIgnoreCase)),
+
+                    Delete_Role = g.Any(x => x.Role.Equals("Delete_Role",
+                                        StringComparison.OrdinalIgnoreCase)),
+
+                    Export_Role = g.Any(x => x.Role.Equals("Export_Role",
+                                        StringComparison.OrdinalIgnoreCase))
+                })
+                .ToList();
+
+            /** dd 
+            var aRoleModel = new RoleModels();
+            foreach (string row in rows)
+            {                
+                string[] parts = null;
+                if ((row.StartsWith("R01")) || (row.StartsWith("R02")) ||
+                    (row.StartsWith("R03")) || (row.StartsWith("R04")) ||
+                    (row.StartsWith("R05")))
+                {
+                    parts = row.Split(' ');
+                    aRoleModel.Role_Name = role_name;
+                    aRoleModel.Group_Report = parts[0];
+                    aRoleModel.List_Role = parts[1] == "List_Role";
+                    aRoleModel.Create_Role = parts[1] == "Create_Role;";
+                    aRoleModel.View_Role = parts[1] == "View_Role";
+                    aRoleModel.Update_Role = parts[1] == "Update_Role";
+                    aRoleModel.Delete_Role = parts[1] == "Delete_Role";
+                    aRoleModel.Export_Role = parts[1] == "Export_Role";
+                    aRoleModel.Is_Active = true;
+                }
+                if (row.StartsWith("ALL"))
+                {
+                    parts = row.Split(' ');
+                    aRoleModel.Role_Name = role_name;
+                    aRoleModel.Group_Report = parts[0];
+                }
+
+            if ((row.Contains("6.1")) || (row.Contains("6.2")) || (row.Contains("6.3")) ||
+                (row.Contains("6.4")) || (row.Contains("6.5")) || (row.Contains("6.7")) ||
+                (row.Contains("6.8")))
+            {
+                parts = row.Split(' ');
+                aRoleModel.Role_Name = role_name;
+                aRoleModel.Group_Report = parts[0];
+                aRoleModel.Group_No = parts[2];
+                aRoleModel.Module_Name = parts[3];
+                aRoleModel.Group_Module = decimal.Parse(parts[4]);
+
+                aRoleModel.List_Role = parts[1] == "List_Role";
+                aRoleModel.Create_Role = parts[1] == "Create_Role;";
+                aRoleModel.View_Role = parts[1] == "View_Role";
+                aRoleModel.Update_Role = parts[1] == "Update_Role";
+                aRoleModel.Delete_Role = parts[1] == "Delete_Role";
+                aRoleModel.Export_Role = parts[1] == "Export_Role";
+                aRoleModel.Is_Active = true;
+
+            }
+        } //end foreach
+        checkedDataList.Add(aRoleModel);
+            **/
+            if (result.Count > 0)
+            {
+                if (userCheckedTheCheckbox.Equals(UserCheckedTheCheckbox.UserUnChecked))
+                {
+                    result.ForEach(s => {
+                        s.List_Role = !s.List_Role;
+                        s.Create_Role = !s.Create_Role;
+                        s.View_Role = !s.View_Role;
+                        s.Update_Role = !s.Update_Role;
+                        s.Delete_Role = !s.Delete_Role;
+                        s.Export_Role = !s.Export_Role;
+                    });
+                }
+                foreach (var item in result)
+                {
+                    item.Role_Name = role_name;
+                    item.Update_Date = DateTime.Now;
+                    item.Position_Role = string.Empty;
+                    item.Is_Active = true;
+                }
+            }
+            return result;
+        }
+
+        
+        public static bool EditRoleDetails(RoleModels m, List<string> d, string groupReport, string[] uncheckItems )
+        {
+            //var dataCheckedWithoutIsSelected = d.Where(p => !p.Contains("IsSelected")).ToArray();
+            //var dataNotCheckedWithoutIsSelected = uncheckItems.Where(p => !p.Contains("IsSelected")).ToArray();
+
+            //var _mergeDataChecked = mergeData(dataCheckedWithoutIsSelected, m.Role_Name, UserCheckedTheCheckbox.UserChecked);
+            //var _mergeDataNotChecked = mergeData(dataNotCheckedWithoutIsSelected, m.Role_Name, UserCheckedTheCheckbox.UserUnChecked);
+            bool result = false;            
+            //d is the user clicked select the items.
+            if (d.Count > 0)
+            {
+                var _mergeData = mergeData(d.ToArray(), m.Role_Name, UserCheckedTheCheckbox.UserChecked);
+                foreach (var item in _mergeData)
+                {
+                    result = AdministratorDAL.NdEditRole(item, UserCheckedTheCheckbox.UserChecked);
+                }
+            }
+
+            //uncheckItems is the user un-clicked select the items.
+            //if (uncheckItems.Count() > 0)
+            //{
+            //    var _mergeData = mergeData(uncheckItems, m.Role_Name, UserCheckedTheCheckbox.UserUnChecked);
+            //    foreach (var item in _mergeData)
+            //    {
+            //        result = AdministratorDAL.NdEditRole(item,UserCheckedTheCheckbox.UserUnChecked);
+            //    }
+            //}
+            return result;
+
+            #region "unused old version"
+            /**
             foreach (DataRow dr in dt.Rows)
             {
 
@@ -809,7 +982,7 @@ namespace GHB_D1.Code.BAL
                     if (_groupreport.Contains(groupReport))//สิทธิของกลุ่มรายงาน 
                     {
                         var head1 = d.Where(x => x.Contains(m.Module_Name) && x.Contains("column")).ToList();
-                        var details1 = d.Where(x => x.Contains(m.Module_Name) && x.Contains("column") == false && x.Contains("IsSelected") == false).ToList();
+                        var details1 = d.Where(x => x.Contains(m.Module_Name) && x.Contains(m.Group_Module.ToString()) && x.Contains("column") == false && x.Contains("IsSelected") == false).ToList();
 
                         if (head1.Count != 0 && k == 0)
                         {
@@ -937,6 +1110,9 @@ namespace GHB_D1.Code.BAL
                 k++;
             }
             return result;
+            **/
+            #endregion
+
         }
 
         public static List<RoleModuleMasterModel> GetAlldRole()
@@ -1375,19 +1551,19 @@ namespace GHB_D1.Code.BAL
             return list;
         }
 
-        public static RoleModels NdCheckDupRoleName(string _c, string _n , string _o )
+        public static RoleModels NdCheckDupRoleName(string _c, string _n, string _o)
         {
             RoleModels chkDup = new RoleModels();
             try
             {
-                DataTable dt = AdministratorDAL.NdCheckDupRoleName(_c, _n , _o);
+                DataTable dt = AdministratorDAL.NdCheckDupRoleName(_c, _n, _o);
                 foreach (DataRow dr in dt.Rows)
                 {
                     try
                     {
 
-                        chkDup.Role_Name = Convert.ToString(dr["Role_Name"] != DBNull.Value ? dr["Role_Name"] : string.Empty);                        
-                        
+                        chkDup.Role_Name = Convert.ToString(dr["Role_Name"] != DBNull.Value ? dr["Role_Name"] : string.Empty);
+
                     }
                     catch (Exception exc)
                     {
@@ -1872,7 +2048,7 @@ namespace GHB_D1.Code.BAL
                         list.Add(obj);
                     }
                     catch (Exception exc)
-                    {                        
+                    {
                         _logSys.WriteProcessLogFile(_strPathFile, "GetUserProfile : line 591 " + exc.Message.ToString());
                         throw exc;
                     }
@@ -3101,7 +3277,7 @@ namespace GHB_D1.Code.BAL
                         list.Add(obj);
                     }
                     catch (Exception exc)
-                    {                        
+                    {
                         exc.Message.ToString();
                         throw exc;
                     }
@@ -3299,7 +3475,7 @@ namespace GHB_D1.Code.BAL
             {
                 dt = AdministratorDAL.SearchUSER_ATTRIB(SCFGVARIABLE, Category);
                 if (dt != null && dt.Rows.Count > 0)
-                {                    
+                {
                     obj.NCFGVARIABLEID = Convert.ToInt16(dt.Rows[0]["NCFGVARIABLEID"]);
                     obj.SCFGVARIABLE = Convert.ToString(dt.Rows[0]["SCFGVARIABLE"]);
                     obj.SCFGVALUE = Convert.ToString(dt.Rows[0]["SCFGVALUE"]);
@@ -3324,7 +3500,7 @@ namespace GHB_D1.Code.BAL
                 dt = AdministratorDAL.SearchUSER_ATTRIB(SCFGVARIABLE, Category);
                 if (dt != null && dt.Rows.Count > 0)
                 {
-                    
+
                     foreach (DataRow dr in dt.Rows)
                     {
                         UserAttribModel obj = new UserAttribModel();
@@ -3345,7 +3521,7 @@ namespace GHB_D1.Code.BAL
             return lstobj;
         }
         //foreach (DataRow dr in dt.Rows)
-                
+
         public static bool EditUserAttrib(UserAttribModel obj)
         {
             bool result = false;
@@ -3380,7 +3556,7 @@ namespace GHB_D1.Code.BAL
             bool result = false;
             try
             {
-                result = AdministratorDAL.UpdateLoginLogout(emp_code,userid, mode);
+                result = AdministratorDAL.UpdateLoginLogout(emp_code, userid, mode);
             }
             catch (Exception exc)
             {

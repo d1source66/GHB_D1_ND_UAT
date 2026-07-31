@@ -456,6 +456,11 @@ namespace GHB_D1.Controllers
             {
                 list = list.Where(x => x.User_Role_Level != "superadmin").ToList();
             }
+
+            if (TempData["AddUserMessage"] != null)
+            { 
+                ViewBag.AddUserMessage = TempData["AddUserMessage"].ToString();
+            }
             return View("NdUserManagement", list);
 
         }
@@ -1081,13 +1086,14 @@ namespace GHB_D1.Controllers
                                 ViewBag.DEPT_NAME = DEPT_NAME;
                                 ViewBag.CurrentStatusDDL = statusInput;
                                 ViewBag.Flag = true;
-                                ModelState.AddModelError("", "ชื่อผู้ใช้ได้มีการเพิ่มแล้ว");
+                                ModelState.AddModelError("", $"รหัสผู้ใช้ {USER_EMP_CODE} มีอยู่ในระบบแล้ว");
                                 _logSys.WriteProcessLogFile(_strPathFile, "resultSave(ชื่อผู้ใช้ได้มีการเพิ่มแล้ว) : false");
                                 return View("NdAddUserLDAP");
                             }
                             else
                             {
                                 _logSys.WriteProcessLogFile(_strPathFile, "resultSave(เพิ่มผู้ใช้ได้) :  true");
+                                TempData["AddUserMessage"] = $"เพิ่มผู้ใช้ '{USER_EMP_CODE}' สำเร็จแล้ว";
                                 return RedirectToAction("NdUserManagement");
                             }
                         }
@@ -1212,7 +1218,7 @@ namespace GHB_D1.Controllers
                         bool resultSave = AdministratorBAL.EditUser2(obj);
                         if (resultSave)
                         {
-                            TempData["EditUserMsg"] = $"แก้ไขข้อมูล {USER_LOGIN} สำเร็จแล้ว";
+                            TempData["EditUserMsg"] = $"แก้ไขข้อมูล {USER_LOGIN}({USER_EMP_CODE}) สำเร็จแล้ว";
                         }
                     }
                     break;
@@ -2936,12 +2942,16 @@ namespace GHB_D1.Controllers
             {
                 // Add a new worksheet
                 var worksheet = package.Workbook.Worksheets.Add("Sheet1");
-                worksheet.Cells[1, 1].Value = "First Name";
-                worksheet.Cells[1, 2].Value = "Last Name";
+
+                worksheet.Cells[1, 1].Value = "User Name";
+                worksheet.Cells[1, 2].Value = "Emp. Code.";
                 worksheet.Cells[1, 3].Value = "Role";
-                worksheet.Cells[1, 4].Value = "Group Report";
-                worksheet.Cells[1, 5].Value = "User Login";
-                worksheet.Cells[1, 6].Value = "Active";
+                worksheet.Cells[1, 4].Value = "First Name";
+                worksheet.Cells[1, 5].Value = "Last Name";
+                worksheet.Cells[1, 6].Value = "Branch";
+                worksheet.Cells[1, 7].Value = "District";
+                worksheet.Cells[1, 8].Value = "Dept. Name";
+                worksheet.Cells[1, 9].Value = "Active";
 
                 worksheet.Cells["A1:F1"].AutoFitColumns();
 
@@ -2949,12 +2959,23 @@ namespace GHB_D1.Controllers
                 int j = 1;
                 for (int i = 0; i < users.Count; i++)
                 {
-                    worksheet.Cells[j + 1, 1].Value = $"{users[i].USER_FIRSTNAME}";
-                    worksheet.Cells[j + 1, 2].Value = $"{users[i].USER_LASTNAME}";
-                    worksheet.Cells[j + 1, 3].Value = $"{users[i].User_Role_Level}";
-                    worksheet.Cells[j + 1, 4].Value = $"{users[i].User_Branch}";
-                    worksheet.Cells[j + 1, 5].Value = $"{users[i].USER_LOGIN}";
-                    worksheet.Cells[j + 1, 6].Value = $"{users[i].IS_ACTIVE}";
+                    worksheet.Cells[j + 1, 1].Value = 
+                        $"{(string.IsNullOrEmpty(users[i].USER_LOGIN) ? "" : users[i].USER_LOGIN)}";
+                    worksheet.Cells[j + 1, 2].Value = 
+                        $"{(string.IsNullOrEmpty(users[i].USER_EMP_CODE) ? "" : users[i].USER_EMP_CODE)}";
+                    worksheet.Cells[j + 1, 3].Value =
+                        $"{(string.IsNullOrEmpty(users[i].Role_Name) ? "" : users[i].Role_Name)}"; 
+                    worksheet.Cells[j + 1, 4].Value =
+                        $"{(string.IsNullOrEmpty(users[i].USER_FIRSTNAME) ? "" : users[i].USER_FIRSTNAME)}"; 
+                    worksheet.Cells[j + 1, 5].Value =
+                        $"{(string.IsNullOrEmpty(users[i].USER_LASTNAME) ? "" : users[i].USER_LASTNAME)}";
+                    worksheet.Cells[j + 1, 6].Value =
+                        $"{(string.IsNullOrEmpty(users[i].SOL_NAME) ? "" : users[i].SOL_NAME)}";
+                    worksheet.Cells[j + 1, 7].Value =
+                        $"{(string.IsNullOrEmpty(users[i].Hub_Name) ? "" : users[i].Hub_Name)}"; 
+                    worksheet.Cells[j + 1, 8].Value =
+                        $"{(string.IsNullOrEmpty(users[i].Dept_Name) ? "" : users[i].Dept_Name)}";
+                    worksheet.Cells[j + 1, 9].Value = $"{users[i].IS_ACTIVE.ToString()}";
                     j++;
                 }
 
@@ -3016,11 +3037,12 @@ namespace GHB_D1.Controllers
 
             var delimiter = WebConfigurationManager.AppSettings["Delimiter"].ToString();
             var csv = new StringBuilder();
-            csv.AppendLine($"UserName{delimiter}FirstName{delimiter}LastName{delimiter}Email");
-
+            //csv.AppendLine($"UserName{delimiter}FirstName{delimiter}LastName{delimiter}Email");
+            csv.AppendLine($"UserName{delimiter}EmpCode{delimiter}RoleName{delimiter}FirstName{delimiter}LastName{delimiter}BranchName{delimiter}District{delimiter}DeptName{delimiter}Active");
             foreach (var user in users)
             {
-                csv.AppendLine($"{user.USER_LOGIN}{delimiter}{user.USER_FIRSTNAME}{delimiter}{user.USER_LASTNAME}{delimiter}{user.USER_EMAIL}");
+                //csv.AppendLine($"{user.USER_LOGIN}{delimiter}{user.USER_FIRSTNAME}{delimiter}{user.USER_LASTNAME}{delimiter}{user.USER_EMAIL}");
+                csv.AppendLine($"{(string.IsNullOrEmpty(user.USER_LOGIN) ? "" : user.USER_LOGIN)}{delimiter}{(string.IsNullOrEmpty(user.USER_EMP_CODE) ? "" : user.USER_EMP_CODE)}{delimiter}{(string.IsNullOrEmpty(user.Role_Name) ? "" : user.Role_Name)}{delimiter}{(string.IsNullOrEmpty(user.USER_FIRSTNAME) ? "" : user.USER_FIRSTNAME)}{delimiter}{(string.IsNullOrEmpty(user.USER_LASTNAME) ? "" : user.USER_LASTNAME)}{delimiter}{(string.IsNullOrEmpty(user.SOL_NAME) ? "" : user.SOL_NAME)}{delimiter}{(string.IsNullOrEmpty(user.Hub_Name) ? "" : user.Hub_Name)}{delimiter}{(string.IsNullOrEmpty(user.Dept_Name) ? "" : user.Dept_Name)}{delimiter}{user.IS_ACTIVE.ToString()}");
             }
 
             var bytes = Encoding.UTF8.GetBytes(csv.ToString());
@@ -4363,5 +4385,32 @@ namespace GHB_D1.Controllers
         {
             public string Result { get; set; }
         }
-    }
-}
+        #region "new modify for ajax"
+        [HttpPost]
+        public JsonResult NdEditUserTransAjax(UserTransferScheduleModel model)
+        {
+            try
+            {
+                // Logic เดิมที่อยู่ใน NdEditUserTrans
+
+                // ตัวอย่างจำลอง Process นาน
+                System.Threading.Thread.Sleep(5000);
+
+                return Json(new
+                {
+                    success = true,
+                    message = "บันทึกข้อมูลสำเร็จ"
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
+        }
+        #endregion
+    }//end class
+}//end namespace
