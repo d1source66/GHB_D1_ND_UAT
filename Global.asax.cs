@@ -10,12 +10,26 @@ using System.Web.Routing;
 using System.Web.Security;
 using System.Web.SessionState;
 
+using Serilog;
+using System.IO; 
+
 namespace GHB_D1
 {
     public class MvcApplication : System.Web.HttpApplication
     {
         protected void Application_Start()
         {
+            string logPath = Server.MapPath("~/Logs/log-.txt"); 
+            Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Information()
+                .WriteTo.File(logPath, 
+                    rollingInterval: RollingInterval.Day, 
+                    retainedFileCountLimit: 30,
+                    shared: true)
+                .WriteTo.Console()
+                .CreateLogger(); 
+            Log.Information("Application Started"); 
+            
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
@@ -55,5 +69,10 @@ namespace GHB_D1
             IController errorController = new ErrorController();
             errorController.Execute(new RequestContext(new HttpContextWrapper(Context), routeData));
         }
+    protected void Application_End()
+    {
+        Log.Information("Application Stopped");
+        Log.CloseAndFlush();
     }
+}
 }

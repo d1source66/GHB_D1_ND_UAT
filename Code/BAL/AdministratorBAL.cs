@@ -1471,8 +1471,8 @@ namespace GHB_D1.Code.BAL
                         obj.USER_EMAIL = Convert.ToString(dr["USER_EMAIL"] != DBNull.Value ? dr["USER_EMAIL"] : string.Empty);
                         obj.USER_LOCK = Convert.ToBoolean(dr["USER_LOCK"] != DBNull.Value ? dr["USER_LOCK"] : 0);
                         obj.IS_ACTIVE = Convert.ToBoolean(dr["IS_ACTIVE"] != DBNull.Value ? dr["IS_ACTIVE"] : 0);
-                        obj.User_Branch = Convert.ToString(dr["SOL_CODE"] != DBNull.Value ? dr["SOL_CODE"] : string.Empty);
-                        obj.User_Role_Level = Convert.ToString(dr["ROLE_NAME"] != DBNull.Value ? dr["ROLE_NAME"] : "รอดำเนินการ");
+                        obj.SOL_CODE = Convert.ToString(dr["SOL_CODE"] != DBNull.Value ? dr["SOL_CODE"] : string.Empty);
+                        obj.Role_Name = Convert.ToString(dr["Role_Name"] != DBNull.Value ? dr["Role_Name"] : "รอดำเนินการ");
                         obj.USER_EMP_CODE = Convert.ToString(dr["USER_EMP_CODE"] != DBNull.Value ? dr["USER_EMP_CODE"] : "");
                         obj.SOL_NAME = Convert.ToString(dr["SOL_NAME"] != DBNull.Value ? dr["SOL_NAME"] : string.Empty);
                         obj.Dept_Code = Convert.ToString(dr["Dept_Code"] != DBNull.Value ? dr["Dept_Code"] : string.Empty);

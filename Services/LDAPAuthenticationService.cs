@@ -560,7 +560,7 @@ namespace GHB_D1.Services
                     }
                 }
             }
-
+            #region "not use"
             //************** Emp/Code ***************
             /*
             if (null != tokendata && codeR.emp_code != "")
@@ -670,6 +670,7 @@ namespace GHB_D1.Services
                 }
             }
             */
+            #endregion
             return ldapUser;
         }
 

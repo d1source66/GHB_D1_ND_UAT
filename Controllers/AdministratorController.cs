@@ -17,6 +17,8 @@ using System.Data;
 using System.Reflection;
 using GHB_D1.ReportFiles.DataSet;
 using System.Text.RegularExpressions;
+using OfficeOpenXml.Style;
+using System.Drawing;
 
 namespace GHB_D1.Controllers
 {
@@ -2943,15 +2945,25 @@ namespace GHB_D1.Controllers
                 // Add a new worksheet
                 var worksheet = package.Workbook.Worksheets.Add("Sheet1");
 
+                // Apply background color to A1:A11
+                using (var range = worksheet.Cells["A1:K1"])
+                {
+                    range.Style.Fill.PatternType =  ExcelFillStyle.Solid;
+                    range.Style.Fill.BackgroundColor.SetColor(ColorTranslator.FromHtml("#ff850c"));
+                }
+
                 worksheet.Cells[1, 1].Value = "User Name";
                 worksheet.Cells[1, 2].Value = "Emp. Code.";
                 worksheet.Cells[1, 3].Value = "Role";
                 worksheet.Cells[1, 4].Value = "First Name";
                 worksheet.Cells[1, 5].Value = "Last Name";
-                worksheet.Cells[1, 6].Value = "Branch";
-                worksheet.Cells[1, 7].Value = "District";
-                worksheet.Cells[1, 8].Value = "Dept. Name";
-                worksheet.Cells[1, 9].Value = "Active";
+                worksheet.Cells[1, 6].Value = "Branch Code"; //sol_code
+                worksheet.Cells[1, 7].Value = "Branch Name"; //sol_name
+                worksheet.Cells[1, 8].Value = "Hub"; //zone_code => hub_code , zone_name => hub_name
+                //worksheet.Cells[1, 7].Value = "District";
+                worksheet.Cells[1, 9].Value = "Dept. Code"; //dept_code
+                worksheet.Cells[1, 10].Value = "Dept. Name"; //dept_name
+                worksheet.Cells[1, 11].Value = "Active";
 
                 worksheet.Cells["A1:F1"].AutoFitColumns();
 
@@ -2970,15 +2982,20 @@ namespace GHB_D1.Controllers
                     worksheet.Cells[j + 1, 5].Value =
                         $"{(string.IsNullOrEmpty(users[i].USER_LASTNAME) ? "" : users[i].USER_LASTNAME)}";
                     worksheet.Cells[j + 1, 6].Value =
-                        $"{(string.IsNullOrEmpty(users[i].SOL_NAME) ? "" : users[i].SOL_NAME)}";
+                        $"{(string.IsNullOrEmpty(users[i].SOL_CODE) ? "" : users[i].SOL_CODE)}";
                     worksheet.Cells[j + 1, 7].Value =
-                        $"{(string.IsNullOrEmpty(users[i].Hub_Name) ? "" : users[i].Hub_Name)}"; 
+                        $"{(string.IsNullOrEmpty(users[i].SOL_NAME) ? "" : users[i].SOL_NAME)}"; 
                     worksheet.Cells[j + 1, 8].Value =
+                        $"{(string.IsNullOrEmpty(users[i].Hub_Code) ? "" : users[i].Hub_Code)}";
+                    worksheet.Cells[j +1, 9].Value =
+                        $"{(string.IsNullOrEmpty(users[i].Dept_Code) ? "" : users[i].Dept_Code)}";
+                    worksheet.Cells[j + 1, 10].Value =
                         $"{(string.IsNullOrEmpty(users[i].Dept_Name) ? "" : users[i].Dept_Name)}";
-                    worksheet.Cells[j + 1, 9].Value = $"{users[i].IS_ACTIVE.ToString()}";
+                    worksheet.Cells[j + 1, 11].Value = $"{users[i].IS_ACTIVE.ToString()}";
                     j++;
                 }
-
+                // Autofit columns
+                worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
                 // Convert to byte array
                 byte[] fileBytes = package.GetAsByteArray();
 

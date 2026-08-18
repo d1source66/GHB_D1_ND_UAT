@@ -18,6 +18,7 @@ using System.Web.Security;
 using System.Web.Configuration;
 using GHB_D1.Code.Util;
 using System.Web.SessionState;
+using Serilog;
 
 namespace GHB_D1.Controllers
 {
@@ -80,6 +81,7 @@ namespace GHB_D1.Controllers
         [AllowAnonymous]
         public ActionResult Login(string returnUrl)
         {
+            Log.Information("Administrator Index opened");
             ViewBag.ReturnUrl = returnUrl;
             LoginViewModel loginVM = new LoginViewModel();
             if (ModelState.IsValid)
