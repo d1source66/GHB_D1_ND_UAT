@@ -11,7 +11,8 @@ using System.Web.Security;
 using System.Web.SessionState;
 
 using Serilog;
-using System.IO; 
+using System.IO;
+using System.Web.Hosting;
 
 namespace GHB_D1
 {
@@ -19,17 +20,18 @@ namespace GHB_D1
     {
         protected void Application_Start()
         {
-            string logPath = Server.MapPath("~/Logs/log-.txt"); 
-            Log.Logger = new LoggerConfiguration()
-                .MinimumLevel.Information()
-                .WriteTo.File(logPath, 
-                    rollingInterval: RollingInterval.Day, 
-                    retainedFileCountLimit: 30,
-                    shared: true)
-                .WriteTo.Console()
-                .CreateLogger(); 
-            Log.Information("Application Started"); 
-            
+            //string logPath = HostingEnvironment.MapPath("~/Logs/log-.txt");
+            //File.WriteAllText(Path.Combine(logPath,"mvc_test.txt"),DateTime.Now.ToString());
+            //Log.Logger = new LoggerConfiguration()
+            //    .MinimumLevel.Information()
+            //    .WriteTo.File(logPath,
+            //        rollingInterval: RollingInterval.Day,
+            //        retainedFileCountLimit: 30,
+            //        shared: true)
+            //    .WriteTo.Console()
+            //    .CreateLogger();
+            //Log.Information("Application Started");
+
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
@@ -38,41 +40,41 @@ namespace GHB_D1
             MvcHandler.DisableMvcResponseHeader = true;
         }
 
-    protected void Application_Error()
-        {
-            Exception exception = Server.GetLastError();
-            Server.ClearError();
-
-            var httpException = exception as HttpException;
-            var routeData = new RouteData();
-            routeData.Values["controller"] = "Error";
-            routeData.Values["action"] = "Index";
-
-            if (httpException != null)
+        protected void Application_Error()
             {
-                switch (httpException.GetHttpCode())
-                {
-                    //case 400:
-                    //    routeData.Values["action"] = "URLError";
-                    //    break;
-                    case 404:
-                        routeData.Values["action"] = "NotFound";
-                        break;
-                    case 500:
-                        routeData.Values["action"] = "InternalServerError";
-                        break;
-                }
-            }
+                Exception exception = Server.GetLastError();
+                Server.ClearError();
 
-            routeData.Values["error"] = exception;
-            Response.TrySkipIisCustomErrors = true;
-            IController errorController = new ErrorController();
-            errorController.Execute(new RequestContext(new HttpContextWrapper(Context), routeData));
+                var httpException = exception as HttpException;
+                var routeData = new RouteData();
+                routeData.Values["controller"] = "Error";
+                routeData.Values["action"] = "Index";
+
+                if (httpException != null)
+                {
+                    switch (httpException.GetHttpCode())
+                    {
+                        //case 400:
+                        //    routeData.Values["action"] = "URLError";
+                        //    break;
+                        case 404:
+                            routeData.Values["action"] = "NotFound";
+                            break;
+                        case 500:
+                            routeData.Values["action"] = "InternalServerError";
+                            break;
+                    }
+                }
+
+                routeData.Values["error"] = exception;
+                Response.TrySkipIisCustomErrors = true;
+                IController errorController = new ErrorController();
+                errorController.Execute(new RequestContext(new HttpContextWrapper(Context), routeData));
+            }
+        protected void Application_End()
+        {
+            Log.Information("Application Stopped");
+            Log.CloseAndFlush();
         }
-    protected void Application_End()
-    {
-        Log.Information("Application Stopped");
-        Log.CloseAndFlush();
     }
-}
 }

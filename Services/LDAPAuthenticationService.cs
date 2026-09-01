@@ -834,6 +834,7 @@ namespace GHB_D1.Services
                 }
             }
 
+            #region "Not use"
             //************** Emp/Code ***************
             /*
             if (null != tokendata && codeR.emp_code != "")
@@ -943,6 +944,7 @@ namespace GHB_D1.Services
                 }
             }
             */
+            #endregion
             return ldapUser;
         }
         //Vesion3 Emp/Code

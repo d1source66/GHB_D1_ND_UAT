@@ -268,6 +268,7 @@
     <Compile Include="Code\Util\AesUtil.cs" />
     <Compile Include="Code\Util\AuthenticationUtil.cs" />
     <Compile Include="Code\Util\CommonUtilies.cs" />
+    <Compile Include="Code\Util\JsonHelper.cs" />
     <Compile Include="Code\Util\Loger.cs" />
     <Compile Include="Code\Util\ModConf.cs" />
     <Compile Include="Controllers\AccountController.cs" />
@@ -338,6 +339,7 @@
     <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\ReportRegenerate.cs" />
     <Compile Include="Models\ReportViewModel.cs" />
+    <Compile Include="Models\RoleData.cs" />
     <Compile Include="Models\RoleModels.cs" />
     <Compile Include="Models\RoleModuleMasterModel.cs" />
     <Compile Include="Models\StatusActiveModel.cs" />
@@ -1749,6 +1751,7 @@
     <Content Include="lib\bootstrap-multiselect\css\bootstrap-multiselect.css" />
     <Content Include="lib\bootstrap-multiselect\js\bootstrap-multiselect.js" />
     <Content Include="lib\bootstrap-multiselect\js\bootstrap-multiselect.min.js" />
+    <Content Include="Logs\TextFile1.txt" />
     <Content Include="Scripts\bootstrap-datepicker-thai\js\bootstrap-datepicker-thai.js" />
     <Content Include="Scripts\bootstrap-datepicker-thai\js\bootstrap-datepicker.js" />
     <Content Include="Scripts\bootstrap-datepicker-thai\js\locales\bootstrap-datepicker.th.js" />
@@ -2035,12 +2038,14 @@
     <Content Include="Views\Administrator\NdCreateUserTrans.cshtml" />
     <Content Include="Views\SETTLEReport\Index.cshtml" />
     <Content Include="Views\SETTLEReport\SETTLE.cshtml" />
+    <Content Include="user.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="BAL\" />
     <Folder Include="Files\" />
-    <Folder Include="Logs\" />
     <Folder Include="Scripts\plugins\" />
     <Folder Include="TempFiles\" />
     <Folder Include="Views\Base\" />

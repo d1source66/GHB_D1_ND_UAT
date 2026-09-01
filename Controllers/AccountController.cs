@@ -18,11 +18,11 @@ using System.Web.Security;
 using System.Web.Configuration;
 using GHB_D1.Code.Util;
 using System.Web.SessionState;
-using Serilog;
+//using Serilog;
 
 namespace GHB_D1.Controllers
 {
-    [Authorize]
+    //[Authorize]
     public class AccountController : Controller
     {
         private ApplicationSignInManager _signInManager;
@@ -81,7 +81,7 @@ namespace GHB_D1.Controllers
         [AllowAnonymous]
         public ActionResult Login(string returnUrl)
         {
-            Log.Information("Administrator Index opened");
+            //Log.Information("Administrator Index opened");
             ViewBag.ReturnUrl = returnUrl;
             LoginViewModel loginVM = new LoginViewModel();
             if (ModelState.IsValid)
@@ -114,7 +114,7 @@ namespace GHB_D1.Controllers
             AudiLogModel audilog = new AudiLogModel();
             //audilog.WorkFunction = "LoginSystem";
             //ProcessLogBAL.AddProcessLog2(model.Username, "Login", audilog);
-            int maxLength = 0;//ขนาด รหัสโค้ดสาขา
+            int maxLength = 3;//ขนาด รหัสโค้ดสาขา
             char[] _mail = new char[] { '@' };
             ApiPostResponse2 ldapUser2 = new ApiPostResponse2();
             LoginViewModel loginVM = new LoginViewModel();
@@ -152,12 +152,21 @@ namespace GHB_D1.Controllers
                     model.Username = model.Username.Substring(0, str - 6);
                     return (await Loging(model, returnUrl, cmdButton));//, system
                 }
-                //ldap
-                //2 Verify AD by user/passpord
-                ldapUser2 = _authService.GetUserByUserName4(userPostRequest);
+                //by pass LDAP
+                if (model.Username == "d1test")
+                {
+                    ldapUser2 = JsonHelper.GetSampleData();
+                    model.Username = ldapUser2.fname;
+                }
+                else
+                {   //ldap
+                    //2 Verify AD by user/passpord
+                    ldapUser2 = _authService.GetUserByUserName4(userPostRequest);
+                }
+                
                 if (ldapUser2.sol_code != null && ldapUser2.emp_code != null)
                 {
-                    string sub_solCode = ldapUser2.sol_code == "" ? "00000" : cutSolCode(ldapUser2.sol_code, maxLength);
+                    string sub_solCode = ldapUser2.sol_code == "" ? "001" : cutSolCode(ldapUser2.sol_code, maxLength);
                     if (_accService.checkUserLdapinLocal_solCode3(model.Username, sub_solCode, ldapUser2.emp_code, ldapUser2))//check and update branch
                     {
 
@@ -184,39 +193,12 @@ namespace GHB_D1.Controllers
                                 }
                                 ProcessLogBAL.AddProcessLog2(audilog);
                             }
-                            //Session.Clear();
-                            //Session["BranchId"] = loginVMLdap.BranchID.ToString();
-                            //Session["BranchName"] = loginVMLdap.BranchName.ToString() != "" ? loginVMLdap.BranchName.ToString().Replace("สาขา", "") : "";
-                            //Session["Username"] = loginVMLdap.Username.ToString();
-                            //Session["UserId"] = loginVMLdap.UserID.ToString();
-                            //Session["Fullname"] = loginVMLdap.FullName.ToString();
-                            //Session["Level"] = loginVMLdap.Level.ToString();
-                            //Session["LastLogon"] = Convert.ToDateTime(loginVMLdap.USER_LAST_LOGON).ToString("yyyy-MM-dd");
-                            //Session["IsActive"] = loginVMLdap.Is_Active.ToString();
-                            //Session["EmpCode"] = loginVM.Emp_Code.ToString();
-                            //Session["RoleName"] = loginVM.Role_Name.ToString();
-                            //if (Session["AudiLog"] != null)
-                            //{
-                            //    Session["AudiLog"] = null;
-                            //}
-                            //audilog.Username = loginVMLdap.Username.ToString();
-                            //audilog.Message = "LoginSystem";
-                            //audilog.WorkFunction = "LoginSystem";
-                            //audilog.EmpCode = ldapUser2.sol_code;
-                            //audilog.EmpName = loginVMLdap.Username.ToString();
-                            //audilog.MAC_Address = ProcessLogBAL.GetServerMacAddress();
-                            //audilog.OS = ProcessLogBAL.GetServerOS();
-                            //audilog.URL = "";
-                            //audilog.Device = ProcessLogBAL.GetServerMachineName();
-                            //audilog.IP_Address = ProcessLogBAL.GetServerIpAddress();
-                            //audilog.Latitude = "";
-                            //audilog.Longitude = "";
-                            //Session["AudiLog"] = audilog;
-                            //ProcessLogBAL.AddProcessLog2(audilog);
+                            
                             _logSys.WriteProcessLogFile(_strPathFile, "ModelState.IsValid : " + ModelState.IsValid);
                             if (ModelState.IsValid)
                             {
                                 _logSys.WriteProcessLogFile(_strPathFile, "ChkandGetSessionId : " + loginVMLdap.UserID);
+                                /** "By pass check session login " **/
                                 var chkSession = sessionManager.ChkandGetSessionId(Convert.ToInt64(loginVMLdap.UserID));
                                 var value = Request.Cookies["ASP.NET_SessionId"] ?? null;
                                 if (value != null && chkSession != null)
@@ -245,7 +227,7 @@ namespace GHB_D1.Controllers
                                     _logSys.WriteProcessLogFile(_strPathFile, "First Time Login");
                                 }
                                 //sessionManager.HandleUserSession(Convert.ToInt64(loginVM.UserID), HttpContext.Session.SessionID);
-
+                                
                             }
                             _logSys.WriteProcessLogFile(_strPathFile, "ResetLoginAttempts : " + username);
                             AuthenticationUtil.ResetLoginAttempts(username);
@@ -256,6 +238,8 @@ namespace GHB_D1.Controllers
                             {
                                 _logSys.WriteProcessLogFile(_strPathFile, "Goto : Index, Administrator1");
                                 return RedirectToAction("Index", "Administrator");
+                                //return Redirect("~/Administrator/Index");
+                                //return View(model);
                             }
                             else if (loginVMLdap.Level == 0 && loginVMLdap.Role_Name != "")
                             {
@@ -335,6 +319,7 @@ namespace GHB_D1.Controllers
                             ProcessLogBAL.AddProcessLog2(audilog);
                         }
                         //if (ModelState.IsValid)
+                        /** "by pass check session user login "
                         {
                             var chkSession = sessionManager.ChkandGetSessionId(Convert.ToInt64(loginVM.UserID));
                             var value = Request.Cookies["ASP.NET_SessionId"] ?? null;
@@ -366,7 +351,7 @@ namespace GHB_D1.Controllers
                             //sessionManager.HandleUserSession(Convert.ToInt64(loginVM.UserID), HttpContext.Session.SessionID);
 
                         }
-
+                        **/
                         AuthenticationUtil.ResetLoginAttempts(username);
 
                         int[] levelAd = { 1, 4, 5 };//admin
@@ -439,7 +424,7 @@ namespace GHB_D1.Controllers
         public async Task<ActionResult> Loging(LoginViewModel model, string returnUrl, string cmdButton)//for test 20250114, string system
         {
             //ProcessLogBAL.AddProcessLog(model.Username, "Login");
-            int maxLength = 0;//ขนาด รหัสโค้ดสาขา
+            int maxLength = 3;//ขนาด รหัสโค้ดสาขา
             ApiPostResponse2 ldapUser2 = new ApiPostResponse2();
             LoginViewModel loginVM = new LoginViewModel();
             AudiLogModel audilog = new AudiLogModel();
@@ -483,6 +468,7 @@ namespace GHB_D1.Controllers
                             ProcessLogBAL.AddProcessLog2(audilog);
                         }
                         //if (ModelState.IsValid)
+                        /** "by pass check session user login"
                         {
                             var chkSession = sessionManager.ChkandGetSessionId(Convert.ToInt64(loginVM.UserID));
                             var value = Request.Cookies["ASP.NET_SessionId"] ?? null;
@@ -514,7 +500,7 @@ namespace GHB_D1.Controllers
                             //sessionManager.HandleUserSession(Convert.ToInt64(loginVM.UserID), HttpContext.Session.SessionID);
 
                         }
-
+                        **/
                         AuthenticationUtil.ResetLoginAttempts(username);
 
                         int[] levelAd = { 1, 4, 5 };//admin
@@ -614,6 +600,7 @@ namespace GHB_D1.Controllers
                                 }
                                 if (ModelState.IsValid)
                                 {
+                                    /** "by pass check session user login"
                                     var chkSession = sessionManager.ChkandGetSessionId(Convert.ToInt64(loginVMLdap.UserID));
                                     var value = Request.Cookies["ASP.NET_SessionId"] ?? null;
                                     if (value != null && chkSession != null)
@@ -642,7 +629,7 @@ namespace GHB_D1.Controllers
                                         _logSys.WriteProcessLogFile(_strPathFile, "First Time Login");
                                     }
                                     //sessionManager.HandleUserSession(Convert.ToInt64(loginVM.UserID), HttpContext.Session.SessionID);
-
+                                    **/
                                 }
 
                                 AuthenticationUtil.ResetLoginAttempts(username);
@@ -741,8 +728,8 @@ namespace GHB_D1.Controllers
             return View(model);
         }
 
-        #region old login api
-        //
+        #region "not use old login api"
+        /**
         // POST: /Account/Login
         //v3(AMLO)
         [HttpPost]
@@ -983,8 +970,8 @@ namespace GHB_D1.Controllers
                             return View(model);
                         }
                         else
-                        {
-                            ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");/*ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง*/
+                        {   /-***ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง**** --/
+                            ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");
                             return View(model);
                         }
                     }
@@ -997,8 +984,11 @@ namespace GHB_D1.Controllers
             }
             return View(model);
         }
+        **"not use old login api" **/
+        #endregion
 
-        //v2(old api)
+        #region "not use v2(old api)"
+        /**
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -1108,8 +1098,8 @@ namespace GHB_D1.Controllers
                             return View(model);
                         }
                         else
-                        {
-                            ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");/*ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง*/
+                        {   /-- *ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง*---/
+                            ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");
                             return View(model);
                         }
                     }
@@ -1210,8 +1200,8 @@ namespace GHB_D1.Controllers
                             return View(model);
                         }
                         else
-                        {
-                            ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");/*ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง*/
+                        {   /--- *ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง *** --/
+                            ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");
                             return View(model);
                         }
                     }
@@ -1224,8 +1214,11 @@ namespace GHB_D1.Controllers
             }
             return View(model);
         }
+        **"not use v2(old api)" **/
+        #endregion
 
-        //v1
+        #region "not use v1"
+        /**
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -1351,12 +1344,10 @@ namespace GHB_D1.Controllers
                         return View(model);
                     }
                     else
-                    {
-                        ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");/*ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง*/
+                    {   /--- *ความพยายามในการเข้าสู่ระบบไม่ถูกต้อง*--- /
+                        ModelState.AddModelError("", "ท่านใส่ user หรือ password ไม่ถูกต้อง");
                         return View(model);
                     }
-
-
                 }
             }
             else if (system == "2")
@@ -1495,7 +1486,8 @@ namespace GHB_D1.Controllers
             return View(model);
         }
 
-        #endregion old login api
+        ** "not use v1" **/
+        #endregion 
 
         //
         // GET: /Account/VerifyCode
@@ -1731,6 +1723,8 @@ namespace GHB_D1.Controllers
 
         }
 
+        #region "Remark the not use function"
+        /**
         [HttpPost]
         [AllowAnonymous]
         public ActionResult AddUserLDAP3(string cmdButton, string USER_LOGIN, string USER_PASSWORD, string USER_FIRSTNAME, string USER_LASTNAME, string USER_EMAIL, int USER_LEVEL, string USER_EMP_CODE, string SOL_CODE)
@@ -1839,6 +1833,8 @@ namespace GHB_D1.Controllers
             return View("AddUserLDAP2");
 
         }
+        **/
+        #endregion
         //
         // GET: /Account/ConfirmEmail
         [AllowAnonymous]
@@ -2111,6 +2107,12 @@ namespace GHB_D1.Controllers
                 Session.Clear();
                 Session.Abandon();
                 Session.RemoveAll();
+                //clear all cookies
+                foreach (string cookie in Request.Cookies.AllKeys)
+                {
+                    Response.Cookies[cookie].Expires = DateTime.Now.AddDays(-1);
+                }
+                /** "not use"
                 if (Request.Cookies["ASP.NET_SessionId"] != null)
                 {
 
@@ -2135,6 +2137,7 @@ namespace GHB_D1.Controllers
                     _logSys.WriteProcessLogFile(_strPathFile, "ASP.NET_SessionId Value : " + Response.Cookies["ASP.NET_SessionId"].Value);
                     _logSys.WriteProcessLogFile(_strPathFile, "Go to Login page ");
                 }
+                **/
                 //if (Request.Cookies["ASP.NET_SessionId"] != null)
                 //{
                 //    var cookie = new HttpCookie("ASP.NET_SessionId", "")
@@ -2250,7 +2253,7 @@ namespace GHB_D1.Controllers
                     r = solcode.Length > maxLength ? solcode.Substring(0, maxLength) : solcode;
                     break;
                 case (3):
-                    solcode = "00" + solcode;
+                    //solcode = "00" + solcode;
                     r = solcode.Length > maxLength ? solcode.Substring(0, maxLength) : solcode;
                     break;
             }
@@ -2272,6 +2275,7 @@ namespace GHB_D1.Controllers
             Session["IsActive"] = loginVM.Is_Active.ToString();
             Session["EmpCode"] = loginVM.Emp_Code.ToString();
             Session["RoleName"] = loginVM.Role_Name.ToString();
+            Session["Dept_Name"] = loginVM.Dept_Name.ToString();
             audilog.Username = modelUsername;
             audilog.Message = "LoginSystem";
             audilog.WorkFunction = "LoginSystem";

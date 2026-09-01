@@ -3183,6 +3183,23 @@ namespace GHB_D1.Controllers
         }
         #endregion
 
+        #region "New Role Export format"
+        public ActionResult RoleExportExcel_newformat(string _c, string _n, string _o)
+        {
+            if (_c == null) _c = "";
+            if (_n == null) _n = "";
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            List<RoleModels> listRoleDetails = AdministratorBAL.NdGetRoleManagementDetials(_c, _n, _o);
+
+            // Return the file with an appropriate MIME type for Excel
+            //return new FileContentResult(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            //{
+            //    FileDownloadName = "Role_Details_" + DateTime.Now.Date.ToString("yyyy-MM-dd") + ".xlsx"
+            //};
+            return null;
+        }
+
+        #endregion
         public ActionResult RoleExportExcel(string _c, string _n, string _o)
         {
             if (_c == null) _c = "";

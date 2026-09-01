@@ -66,7 +66,7 @@ namespace GHB_D1.Services
                 _sql += " std.sol_code as ID_BRANCH, std.sol_name as BRANCH_NAME, t1.USER_EMP_CODE, ";
                 _sql += " t1.USER_ID, t1.USER_LOGIN, t1.Role_Name, ";
                 _sql += " t1.USER_FIRSTNAME + ' ' + t1.USER_LASTNAME as FullName, ";
-                _sql += " t1.USER_DEPARTMENT,t1.USER_EMAIL,t1.USER_LEVEL, t1.USER_LAST_LOGON, t1.IS_ACTIVE ";
+                _sql += " t1.USER_DEPARTMENT, std.dept_name,t1.USER_EMAIL,t1.USER_LEVEL, t1.USER_LAST_LOGON, t1.IS_ACTIVE ";
                 _sql += " FROM TBL_USERS t1 ";
                 _sql += " LEFT JOIN SYSTEMOFFICER_Details std on std.emp_code = t1.USER_EMP_CODE ";
                 _sql += " LEFT JOIN SYSTEMBRANCH stb on stb.SOL_CODE = t1.SOL_CODE ";
@@ -111,12 +111,22 @@ namespace GHB_D1.Services
                             loginVM.Emp_Code = reader["USER_EMP_CODE"].ToString();
                             _logSys.WriteProcessLogFile(_strPathFile, "USER_EMP_CODE :  " + reader["Role_Name"].ToString());
                             loginVM.Role_Name = reader["Role_Name"].ToString();
-                        }
-
+                            int idxUsrDeptName = reader.GetOrdinal("USER_DEPARTMENT");
+                            int idxStdDeptName = reader.GetOrdinal("dept_name");
+                            loginVM.Dept_Name = string.Empty;
+                            if (!reader.IsDBNull(idxStdDeptName))
+                            {
+                                loginVM.Dept_Name = reader.GetString(idxStdDeptName);
+                            }
+                            if (!reader.IsDBNull(idxUsrDeptName))
+                            {
+                                loginVM.Dept_Name = reader.GetString(idxUsrDeptName);
+                            }
+                        } //end while
 
                         // Close the reader
                         reader.Close();
-                    }
+                    } //end using.
                     if (loginVM.Role_Name != "")
                     {
                         using (SqlCommand command = new SqlCommand("AMS_SP_MAIN_GET_MS", connection))
